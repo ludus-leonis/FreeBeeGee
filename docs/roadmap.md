@@ -2,30 +2,9 @@
 
 This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a list what might happen next. However, priorities may change.
 
-## v0.24.0
+## v0.25.0
 
-* [X] zoom-to-cursor
-* [X] rotate dice on random
-* [X] random 360° rotation for pieces via Alt+r
-* [X] different blue menu for measure and non-measure mode
-* [X] use png for mask
-* [X] pre-release
-  * [X] bump dependencies
-  * [X] bugfixes + refactoring
-    * [X] note padding won't zoom properly
-    * [X] clone no-clone object disables edit without reselection
-    * [X] refactor imports and module responsibility
-    * [X] should token numbers increase on cut+paste?
-    * [X] long token label + 2 icons cutoff wrong
-    * [X] linen material border
-    * [X] token number material
-    * [X] upload preview - no shadow
-    * [X] upload preview - no material on default token
-  * [X] review docs
-  * [X] review tutorial
-  * [X] bump engine, version/codename & update CHANGELOG
-  * [X] review + run tests
-  * [X] update screenshots
+* [X] fix masked token size
 
 ## Backlog
 

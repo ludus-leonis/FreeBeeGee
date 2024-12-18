@@ -132,6 +132,19 @@
 
   &.has-mask {
     border-radius: 0;
+    margin: 0;
+
+    @for $x from 1 through 32 {
+      &.is-w-#{$x} {
+        width: zoom(calc($x * $piece-tile-size));
+      }
+    }
+
+    @for $y from 1 through 32 {
+      &.is-h-#{$y} {
+        height: zoom(calc($y * $piece-tile-size));
+      }
+    }
   }
 
   // --- backsides -------------------------------------------------------------
