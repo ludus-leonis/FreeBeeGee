@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Copyright 2021-2023 Markus Leupold-Löwenthal
+ * Copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *

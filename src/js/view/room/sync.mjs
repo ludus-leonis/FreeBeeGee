@@ -2,7 +2,7 @@
  * @file Logic to poll/sync the server regularily and update the local state on
  *       changes.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.

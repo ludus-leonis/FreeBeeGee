@@ -6,11 +6,11 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 * [X] fix masked token size
 * [X] move cubes to higher layer
-* [ ] minimap: tiles/token/sticker
 * [ ] PHP 8.4 support
 * [ ] PHP 8.5 support
+* [ ] remove PHP 7.2/7.3 support
 * [ ] build: minify js
-* [ ] 2025 copyright
+* [X] 2027 copyright
 * [ ] increase height of classic wood boards
 * [ ] doubleclick opens edit modal
 * [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
@@ -18,9 +18,12 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [ ] add transparent color edit option to Library Manager
 * [ ] pre-release
   * [ ] bump dependencies
+    * [ ] fix/update standard.js linting
+    * [ ] update phptest
   * [ ] bugfixes + refactoring
     * [X] fix masked token size
     * [ ] font Patrick Hand glyphbox error
+    * [ ] fix unwanted rotation of pieces if not at default steps
   * [ ] review docs
   * [ ] review tutorial
   * [ ] bump engine, version/codename & update CHANGELOG
@@ -31,6 +34,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 ### rather sooner (before v1)
 
+* [ ] minimap: tiles/token/sticker
 * [ ] update screenshots (new nav)
 * [ ] minimap: more details
 * [ ] refactor: typescript

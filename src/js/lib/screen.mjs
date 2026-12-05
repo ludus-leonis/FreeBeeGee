@@ -1,7 +1,7 @@
 /**
  * @file Common screen handling.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.
@@ -42,7 +42,7 @@ export function create (headline, content, footer = '') {
             <div id="content" class="card-body">${content}</div>
           </form>
           <p id="footer" class="p-small is-faded is-center">${footer}</p>
-          <p class="p-tiny is-faded spacing-medium copyright"><a href="https://freebeegee.org/">FreeBeeGee</a> v$VERSION$, ©2021-2023 Ludus Leonis<br><a href="terms">Terms of use</a> · <a href="privacy">Privacy&nbsp;Policy</a></p>
+          <p class="p-tiny is-faded spacing-medium copyright"><a href="https://freebeegee.org/">FreeBeeGee</a> v$VERSION$, ©2021-2027 Ludus Leonis<br><a href="terms">Terms of use</a> · <a href="privacy">Privacy&nbsp;Policy</a></p>
         </div>
       </div>
     </div>

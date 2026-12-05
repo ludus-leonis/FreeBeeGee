@@ -2,7 +2,7 @@
  * @file The room handling. Mainly in charge of UI, menus and managing the
  *       tabletop canvas itself - but not the stuff on the tabletop.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.
