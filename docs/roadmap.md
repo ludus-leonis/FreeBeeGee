@@ -11,6 +11,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [ ] remove PHP 7.2/7.3 support
 * [ ] build: minify js
 * [X] 2027 copyright
+* [X] higher background image res
 * [ ] increase height of classic wood boards
 * [ ] doubleclick opens edit modal
 * [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
