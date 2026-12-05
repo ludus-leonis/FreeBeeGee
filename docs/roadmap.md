@@ -5,12 +5,42 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 ## v0.25.0
 
 * [X] fix masked token size
+* [X] move cubes to higher layer
+* [ ] minimap: tiles/token/sticker
+* [ ] PHP 8.4 support
+* [ ] PHP 8.5 support
+* [ ] build: minify js
+* [ ] 2025 copyright
+* [ ] increase height of classic wood boards
+* [ ] doubleclick opens edit modal
+* [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
+* [ ] add transparent color option to png uploads (tile, sticker, token)
+* [ ] add transparent color edit option to Library Manager
+* [ ] pre-release
+  * [ ] bump dependencies
+  * [ ] bugfixes + refactoring
+    * [X] fix masked token size
+    * [ ] font Patrick Hand glyphbox error
+  * [ ] review docs
+  * [ ] review tutorial
+  * [ ] bump engine, version/codename & update CHANGELOG
+  * [ ] review + run tests
+  * [ ] update screenshots
 
 ## Backlog
 
 ### rather sooner (before v1)
 
 * [ ] update screenshots (new nav)
+* [ ] minimap: more details
+* [ ] refactor: typescript
+* [ ] sounds
+  * [ ] basic sound player
+  * [ ] dice sounds
+* [ ] dicemat: don't roll dice on transparent parts
+* [ ] when dragging pieces, move those on top of the original piece too
+* [ ] plugin-hook
+* [ ] allow room-timeout increase per room
 * [ ] refactor: always use getFeatures([piece]) to check
 * [ ] refactor: test selectionFeatures() for mixed selections, e.g. .flip
 * [ ] refactor: always use numeric layer number in 'l' (no string translation)
@@ -37,6 +67,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
   * [ ] shuffle deck/stack
 * [ ] player secrets (e.g. for goal cards, hidden rolling, ...)
 * [ ] reduce impact of "back" button
+* [ ] pointer: mouse option (inrightclick-menu?)
 * [ ] dicemat: randomize button
 * [ ] dicemat: don't roll dice on transparent parts
 * [ ] dicemat: count dice values

@@ -4,6 +4,7 @@ Download current and previous releases from [https://github.com/ludus-leonis/Fre
 
 ## v0.25.0 - ??? ???
 
+* moved cube pieces from token to other layer
 * fixed masked token size
 
 ## v0.24.0 - Relieved Raven
