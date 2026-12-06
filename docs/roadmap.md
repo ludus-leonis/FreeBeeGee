@@ -2,31 +2,31 @@
 
 This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a list what might happen next. However, priorities may change.
 
-## v0.25.0
+## v0.24.1
 
 * [X] fix masked token size
 * [X] move cubes to higher layer
 * [X] PHP 8.6 support
 * [X] remove PHP < 8.1 support
-* [ ] build: minify js
 * [X] 2027 copyright
 * [X] higher background image res
-* [ ] defer loading in library window
 * [ ] increase height of classic wood boards
 * [ ] doubleclick opens edit modal
 * [ ] enter opens edit modal
+* [ ] swap shift-click for laser pointer with other combination, use shift-click for selection
 * [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
 * [ ] add transparent color option to png uploads (tile, sticker, token)
 * [ ] add transparent color edit option to Library Manager
 * [ ] pre-release
   * [ ] bump dependencies
-    * [ ] fix/update standard.js linting
+    * [X] fix/update standard.js linting
     * [ ] update phptest
   * [ ] bugfixes + refactoring
     * [X] fix masked token size
-    * [ ] font Patrick Hand glyphbox error
+    * [ ] fix font Patrick Hand glyphbox error
     * [ ] fix unwanted rotation of pieces if not at default steps
-    * [ ] some border-/outline-/numbercolor combinations dont work
+    * [ ] fix some border-/outline-/numbercolor combinations dont work
+    * [ ] fix onLoad API exception in ui tests
   * [ ] review docs
   * [ ] review tutorial
   * [ ] bump engine, version/codename & update CHANGELOG
@@ -37,6 +37,8 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 ### rather sooner (before v1)
 
+* [ ] build: minify js, re-enable sourcemaps
+* [ ] defer loading in library window
 * [ ] minimap: tiles/token/sticker
 * [ ] update screenshots (new nav)
 * [ ] minimap: more details

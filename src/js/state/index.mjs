@@ -196,7 +196,7 @@ export function getBackground () {
 /**
  * Get a human readable name for an asset's bg value.
  *
- * @param {any} backgroundColor A bg value.
+ * @param {*} backgroundColor A bg value.
  * @returns {string} Label for the UI.
  */
 export function getColorLabel (backgroundColor) {

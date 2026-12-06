@@ -24,6 +24,8 @@
 /// @access public
 ////
 
+@use 'sass:math';
+
 /// Convert a px-length to rems. Will stick with pixels
 /// for small sizes. Based on 16px root font size.
 ///

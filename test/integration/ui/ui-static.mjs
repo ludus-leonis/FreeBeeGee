@@ -24,7 +24,8 @@
 
 // Mocha / Chai tests for UI/DOM tests
 
-import * as Test from 'test/integration/utils/test.mjs'
+import { expect } from 'chai'
+import { httpGet } from 'test/integration/utils/test.mjs'
 
 // -----------------------------------------------------------------------------
 
@@ -38,8 +39,8 @@ export default {
  * @param {string} api Base URL to test against.
  */
 function testIndexExists (api) {
-  Test.httpGet(api, '/', body => {
-    Test.expect(body).to.contain('If you are like us, you\'ll have a JavaScript-Blocker installed.')
+  httpGet(api, '/', body => {
+    expect(body).to.contain('If you are like us, you\'ll have a JavaScript-Blocker installed.')
   })
 }
 
@@ -47,8 +48,8 @@ function testIndexExists (api) {
  * @param {string} api Base URL to test against.
  */
 function testPrivacyExists (api) {
-  Test.httpGet(api, '/privacy', body => {
-    Test.expect(body).to.contain('This is the default privacy policy')
+  httpGet(api, '/privacy', body => {
+    expect(body).to.contain('This is the default privacy policy')
   })
 }
 
@@ -56,8 +57,8 @@ function testPrivacyExists (api) {
  * @param {string} api Base URL to test against.
  */
 function testTermsExists (api) {
-  Test.httpGet(api, '/terms', body => {
-    Test.expect(body).to.contain('This website runs a copy of')
+  httpGet(api, '/terms', body => {
+    expect(body).to.contain('This website runs a copy of')
   })
 }
 
@@ -65,8 +66,8 @@ function testTermsExists (api) {
  * @param {string} api Base URL to test against.
  */
 function testToolsExists (api) {
-  Test.httpGet(api, '/tools', body => {
-    Test.expect(body).to.contain('bcrypt tool')
+  httpGet(api, '/tools', body => {
+    expect(body).to.contain('bcrypt tool')
   })
 }
 
@@ -74,8 +75,8 @@ function testToolsExists (api) {
  * @param {string} api Base URL to test against.
  */
 function testNoVoid (api) {
-  Test.httpGet(api, '/void', body => {
-    Test.expect(body).to.contain('404 Not Found')
+  httpGet(api, '/void', body => {
+    expect(body).to.contain('404 Not Found')
   }, 404)
 }
 
@@ -83,8 +84,8 @@ function testNoVoid (api) {
  * @param {string} api Base URL to test against.
  */
 function testNoSubdir (api) {
-  Test.httpGet(api, '/xx/blueBird', body => {
-    Test.expect(body).to.contain('404 Not Found')
+  httpGet(api, '/xx/blueBird', body => {
+    expect(body).to.contain('404 Not Found')
   }, 404)
 }
 

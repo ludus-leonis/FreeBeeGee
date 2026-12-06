@@ -24,7 +24,8 @@ import * as Content from 'src/js/view/room/tabletop/content.mjs'
 import * as State from 'src/js/state/index.mjs'
 
 import * as Test from 'test/integration/utils/test.mjs'
-const expect = Test.expect
+import { expect } from 'chai'
+
 
 describe('Frontend - state.mjs - basics', function () {
   beforeEach(function () {

@@ -24,6 +24,8 @@
 /// @access public
 ////
 
+@use 'sass:list';
+
 // $rotate-steps: 0 60 90 120 180 240 270 300;
 
 :root {
@@ -56,8 +58,8 @@ $rotate-jitter: (-1) (-0.97) (-0.94) (-0.91) (-0.88) (-0.84) (-0.81) (-0.78) (-0
   transform: rotate(var(--fbg-r)) rotate(var(--fbg-r2));
 
   @each $id in $random-ids {
-    $i: index($random-ids, $id);
-    $jitter: nth($rotate-jitter, $i);
+    $i: list.index($random-ids, $id);
+    $jitter: list.nth($rotate-jitter, $i);
 
     &[id^='#{$id}'] {
       #{'--fbg-r2'}: $amount * $jitter;

@@ -25,7 +25,7 @@
 // Mocha / Chai tests for the API. See test/README.md how to run them.
 
 import * as Test from 'test/integration/utils/test.mjs'
-const expect = Test.expect
+import { expect } from 'chai'
 
 // -----------------------------------------------------------------------------
 

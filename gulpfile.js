@@ -19,9 +19,9 @@
  */
 
 import { readFileSync } from 'fs'
-import { deleteAsync } from 'del'
+import { deleteSync } from 'del'
 
-import gulp from 'gulp'
+import * as gulp from 'gulp'
 import autoprefixer from 'gulp-autoprefixer'
 import changed from 'gulp-changed'
 import concat from 'gulp-concat'
@@ -30,7 +30,7 @@ import gzip from 'gulp-gzip'
 import repl from 'gulp-replace'
 import shrinkr from 'shrinkr'
 import sort from 'gulp-sort'
-import sourcemaps from 'gulp-sourcemaps'
+// import sourcemaps from 'gulp-sourcemaps'
 import tar from 'gulp-tar'
 import zip from 'gulp-zip'
 import vinylSource from 'vinyl-source-stream'
@@ -55,19 +55,21 @@ const dirs = {
   cache: '.cache'
 }
 
-gulp.task('clean', async () => {
-  return await deleteAsync([
+gulp.task('clean', () => {
+  deleteSync([
     `${dirs.build}/${p.name}/**/*`,
     `${dirs.build}/${p.name}/**/.*`,
     `${dirs.build}/*zip`,
     `${dirs.build}/*gz`
   ])
+  return Promise.resolve()
 })
 
-gulp.task('clean-cache', async () => {
-  return await deleteAsync([
+gulp.task('clean-cache', () => {
+  deleteSync([
     dirs.cache
   ])
+  return Promise.resolve()
 })
 
 // --- build targets -----------------------------------------------------------
@@ -150,11 +152,14 @@ gulp.task('sass', () => {
   return replace(gulp.src([
     'src/scss/style.scss'
   ]))
-    .pipe(sourcemaps.init())
+    // .pipe(sourcemaps.init())
     .pipe(concat('style.css'))
-    .pipe(sass({ outputStyle: 'compressed' }))
-    .pipe(autoprefixer())
-    .pipe(sourcemaps.write('./'))
+    .pipe(sass({
+      outputStyle: 'compressed',
+      quietDeps: true
+    }))
+    .pipe(autoprefixer({ cascade: false }))
+    // .pipe(sourcemaps.write('./'))
     .pipe(gulp.dest(dirs.site))
 })
 
@@ -419,9 +424,10 @@ gulp.task('demo', gulp.series('clean', () => {
   demoDeploy('Hex'),
   demoDeploy('Tutorial')
 ), async () => {
-  return await deleteAsync([
+  deleteSync([
     `${dirs.build}/demo`
   ])
+  return Promise.resolve()
 }, () => {
   return gulp.src([
     `${dirs.site}/**/*`,

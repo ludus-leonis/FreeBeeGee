@@ -24,7 +24,8 @@ import * as Content from 'src/js/view/room/tabletop/content.mjs'
 import * as Selection from 'src/js/view/room/tabletop/selection.mjs'
 
 import * as Test from 'test/integration/utils/test.mjs'
-const expect = Test.expect
+import { expect } from 'chai'
+
 
 const pieceJSON = `
 {

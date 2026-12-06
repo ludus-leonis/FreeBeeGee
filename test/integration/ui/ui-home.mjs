@@ -25,6 +25,7 @@
 // Mocha / Chai tests for UI/DOM tests. This is currently a non-working draft.
 
 import { JSDOM } from 'jsdom'
+import { expect } from 'chai'
 
 import * as Test from 'test/integration/utils/test.mjs'
 
@@ -60,7 +61,7 @@ function testHome (api) {
       resources: 'usable',
       runScripts: 'dangerously'
     })
-    Test.expect(dom.window.document.body.innerHTML).to.be.eql('x')
+    expect(dom.window.document.body.innerHTML).to.be.eql('x')
   })
 }
 

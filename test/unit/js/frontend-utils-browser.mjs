@@ -20,7 +20,7 @@
 
 /* global describe, it */
 
-import { expect } from 'test/integration/utils/test.mjs'
+import { expect } from 'chai'
 
 import * as Browser from 'src/js/lib/util-browser.mjs'
 

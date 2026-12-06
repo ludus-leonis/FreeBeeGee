@@ -28,7 +28,7 @@
 @import '../../fonts/SourceCodePro/SourceCodePro';
 
 $typography-font-list-fallback: // stylelint-disable-line scss/dollar-variable-colon-space-after
--apple-system,
+  -apple-system,
   'BlinkMacSystemFont',
   'Segoe UI',
   'Roboto',
@@ -40,7 +40,7 @@ $typography-font-list-fallback: // stylelint-disable-line scss/dollar-variable-c
   'Segoe UI Symbol';
 
 $typography-font-list-monospace-fallback: // stylelint-disable-line scss/dollar-variable-colon-space-after
-'SFMono-Regular',
+  'SFMono-Regular',
   'Menlo',
   'Monaco',
   'Consolas',
@@ -120,6 +120,7 @@ $typography-font-weight-bold: $typography-font-weight-regular + 200;
 h1,
 .h1 {
   @extend %spacing-large;
+
   @include typography-font(
     $typography-font-list-sans,
     $typography-font-weight-regular + 100,
@@ -132,6 +133,7 @@ h1,
 h2,
 .h2 {
   @extend %spacing-medium;
+
   @include typography-font(
     $typography-font-list-sans,
     $typography-font-weight-regular + 100,
@@ -144,6 +146,7 @@ h2,
 h3,
 .h3 {
   @extend %spacing-small;
+
   @include typography-font(
     $typography-font-list-sans,
     $typography-font-weight-regular + 100,
@@ -373,7 +376,7 @@ hr {
 }
 
 .is-wrapping {
-  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .is-tabular {

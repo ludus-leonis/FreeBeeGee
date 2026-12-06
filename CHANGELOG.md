@@ -2,7 +2,7 @@
 
 Download current and previous releases from [https://github.com/ludus-leonis/FreeBeeGee/releases](https://github.com/ludus-leonis/FreeBeeGee/releases).
 
-## v0.25.0 - ??? ???
+## v0.24.1 - ??? ???
 
 * added PHP 8.6 support
 * moved cube pieces from token to other layer

@@ -23,6 +23,8 @@
 /// @access public
 ////
 
+@use 'sass:math';
+
 @mixin modal-library-flate($bg-size-x, $bg-size-y, $scale) {
   background-size: $bg-size-x $bg-size-y, calc(1536px * $scale);
 

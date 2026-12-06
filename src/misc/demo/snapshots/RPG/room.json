@@ -1,10 +1,10 @@
 {
- "id": "PZte8387",
+ "id": "E_8fXl_h",
  "name": "demoroomrpg",
  "engine": "2.6.1",
  "setup": {
   "engine": "2.6.0",
-  "version": "0.25.0",
+  "version": "0.24.1",
   "type": "grid-square",
   "gridSize": 64,
   "gridWidth": 48,

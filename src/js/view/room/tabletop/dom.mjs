@@ -20,7 +20,7 @@
  * along with FreeBeeGee. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { marked } from '../../../../../node_modules/marked/lib/marked.cjs' // path needed for babel
+import { marked } from 'marked'
 
 import _ from 'src/js/lib/FreeDOM.mjs'
 import * as Browser from 'src/js/lib/util-browser.mjs'

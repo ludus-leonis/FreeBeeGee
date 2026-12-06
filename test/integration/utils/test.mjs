@@ -25,9 +25,8 @@
 
 // Mocha / Chai helpers for integration tests.
 
-import chai from 'chai'
-import http from 'chai-http'
-import match from 'chai-match'
+import { use, expect } from 'chai'
+import chaiHttp, { request } from 'chai-http'
 import * as fs from 'fs'
 import AdmZip from 'adm-zip'
 import fetch from 'node-fetch'
@@ -110,11 +109,7 @@ export function setupTestData (table = Testdata.table(), room = Testdata.room(),
 
 // --- request helpers ---------------------------------------------------------
 
-export const expect = chai.expect
-
-chai
-  .use(http)
-  .use(match)
+use(chaiHttp)
 
 /**
  * Split mock server reply for easier testing.
@@ -170,11 +165,11 @@ export function httpGet (server, path, payloadTests, status = 200) {
  */
 export function jsonGet (api, path, payloadTests, status = 200, token = undefined) {
   it(`GET ${api}${path()}`, function (done) {
-    const request = chai.request(api)
+    const call = request.execute(api)
       .get(path())
       .set('content-type', 'application/json')
-    if (token) request.set('aUtHoRiZaTiOn', token())
-    request
+    if (token) call.set('aUtHoRiZaTiOn', token())
+    call
       .end(function (err, res) {
         expect(err, err && err.rawResponse).to.be.null
         expect(res, res.text).to.have.status(status)
@@ -210,11 +205,11 @@ const binaryParser = function (res, cb) {
  */
 export function getBuffer (api, path, headerTests, payloadTests, status = 200, token = undefined) {
   it(`GET ${api}${path()}`, function (done) {
-    const request = chai.request(api)
+    const call = request.execute(api)
       .get(path())
       .set('content-type', 'application/octet-stream')
-    if (token) request.set('aUtHoRiZaTiOn', token())
-    request
+    if (token) call.set('aUtHoRiZaTiOn', token())
+    call
       .buffer()
       .parse(binaryParser)
       .end(function (err, res) {
@@ -241,11 +236,11 @@ export function getBuffer (api, path, headerTests, payloadTests, status = 200, t
  */
 export function getBufferQuery (api, path, headerTests, payloadTests, status = 200, token = undefined) {
   it(`GET ${api}${path()}?token=...`, function (done) {
-    const request = chai.request(api)
+    const call = request.execute(api)
       .get(path())
       .set('content-type', 'application/octet-stream')
-    if (token) request.query({ token: token() })
-    request
+    if (token) call.query({ token: token() })
+    call
       .buffer()
       .parse(binaryParser)
       .end(function (err, res) {
@@ -274,7 +269,7 @@ export function getBufferQuery (api, path, headerTests, payloadTests, status = 2
  */
 export function zipUpload (api, path, name, auth, upload, payloadTests, status = 200, json = true) {
   it(`POST ${api}${path()}`, function (done) {
-    chai.request(api)
+    request.execute(api)
       .post(path())
       .field('name', name())
       .field('auth', auth())
@@ -304,12 +299,12 @@ export function zipUpload (api, path, name, auth, upload, payloadTests, status =
  */
 export function jsonPost (api, path, payload, payloadTests, status = 200, token = undefined) {
   it(`POST ${api}${path()}`, function (done) {
-    const request = chai.request(api)
+    const call = request.execute(api)
       .post(path())
       .set('content-type', 'application/json')
       .send(payload())
-    if (token) request.set('aUtHoRiZaTiOn', token())
-    request
+    if (token) call.set('aUtHoRiZaTiOn', token())
+    call
       .end(function (err, res) {
         expect(err, err && err.rawResponse).to.be.null
         expect(res, res.text).to.have.status(status)
@@ -337,12 +332,12 @@ export function jsonPost (api, path, payload, payloadTests, status = 200, token 
  */
 export function jsonPut (api, path, payload, payloadTests, status = 200, token = undefined) {
   it(`PUT ${api}${path()}`, function (done) {
-    const request = chai.request(api)
+    const call = request.execute(api)
       .put(path())
       .set('content-type', 'application/json')
       .send(payload())
-    if (token) request.set('aUtHoRiZaTiOn', token())
-    request
+    if (token) call.set('aUtHoRiZaTiOn', token())
+    call
       .end(function (err, res) {
         expect(err, err && err.rawResponse).to.be.null
         expect(res, res.text).to.have.status(status)
@@ -368,12 +363,12 @@ export function jsonPut (api, path, payload, payloadTests, status = 200, token =
  */
 export function jsonPatch (api, path, payload, payloadTests, status = 200, token = undefined) {
   it(`PATCH ${api}${path()}`, function (done) {
-    const request = chai.request(api)
+    const call = request.execute(api)
       .patch(path())
       .set('content-type', 'application/json')
       .send(payload())
-    if (token) request.set('aUtHoRiZaTiOn', token())
-    request
+    if (token) call.set('aUtHoRiZaTiOn', token())
+    call
       .end(function (err, res) {
         expect(err, err && err.rawResponse).to.be.null
         expect(res, res.text).to.have.status(status)
@@ -396,11 +391,11 @@ export function jsonPatch (api, path, payload, payloadTests, status = 200, token
  */
 export function jsonDelete (api, path, status = 204, token = undefined) {
   it(`DELETE ${api}${path()}`, function (done) {
-    const request = chai.request(api)
+    const call = request.execute(api)
       .delete(path())
       .set('content-type', 'application/json')
-    if (token) request.set('aUtHoRiZaTiOn', token())
-    request
+    if (token) call.set('aUtHoRiZaTiOn', token())
+    call
       .end(function (err, res) {
         expect(err, err && err.rawResponse).to.be.null
         expect(res, res.text).to.have.status(status)
@@ -427,12 +422,12 @@ export function jsonDelete (api, path, status = 204, token = undefined) {
  */
 export function jsonDeleteBatch (api, path, payload, payloadTests, status = 204, token = undefined) {
   it(`DELETE ${api}${path()}`, function (done) {
-    const request = chai.request(api)
+    const call = request.execute(api)
       .delete(path())
       .set('content-type', 'application/json')
       .send(payload())
-    if (token) request.set('aUtHoRiZaTiOn', token())
-    request
+    if (token) call.set('aUtHoRiZaTiOn', token())
+    call
       .end(function (err, res) {
         expect(err, err && err.rawResponse).to.be.null
         expect(res, res.text).to.have.status(status)

@@ -16,10 +16,11 @@
  * along with gulp-shrinkr. If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* global Buffer */
+
 import fs from 'fs'
 import path from 'path'
 
-import through from 'through2'
 import fancyLog from 'fancy-log'
 import colors from 'ansi-colors'
 import execBuffer from 'exec-buffer'
@@ -28,52 +29,58 @@ import sharp from 'sharp'
 import isJpg from 'is-jpg'
 import isPng from 'is-png'
 import isSvg from 'is-svg'
-import svgo from 'svgo'
+import { optimize } from 'svgo'
+
+import { Transform } from 'stream'
 
 const dirs = {
   root: path.resolve('./')
 }
 
-export default (options = {}) => through.obj(async function (file, encoding, callback) {
-  if (file.isNull()) return callback(null, file)
-  if (file.isStream()) return callback(new Error('streaming not implemented'))
+export default (options = {}) => {
+  const stream = new Transform({ objectMode: true })
 
-  for (const replaceRegexp of (options.replaceRegexp ?? [])) {
-    file.path = file.path.replace(replaceRegexp[0], replaceRegexp[1])
+  stream._transform = async (file, encoding, callback) => {
+    if (file.isNull()) return callback(null, file)
+    if (file.isStream()) return callback(new Error('streaming not implemented'))
+
+    for (const replaceRegexp of (options.replaceRegexp ?? [])) {
+      file.path = file.path.replace(replaceRegexp[0], replaceRegexp[1])
+    }
+
+    const cacheFile = `${dirs.root}/${options.cacheDir ?? '.cache'}/${file.path.substr(file._base.length)}`
+    fs.mkdirSync(path.dirname(cacheFile), { recursive: true })
+    const cacheStat = fs.existsSync(cacheFile) ? fs.statSync(cacheFile) : {}
+
+    if (cacheStat.mtimeMs > file.stat.mtimeMs) {
+      const shrunk = fs.readFileSync(cacheFile)
+      if (shrunk.length < file.contents.length) {
+        const pct = `${Math.round(shrunk.length * 100 / file.contents.length)}`.padStart(3, ' ')
+        if (options.verbose) fancyLog.info('shrinkr:', colors.green(`${pct}%`), file.path, '[CACHED]')
+        file.contents = shrunk
+      } else {
+        if (options.verbose) fancyLog.info('shrinkr:', colors.gray('100%'), file.path, '[CACHED]')
+      }
+    } else {
+      const shrunk = await shrink(file.contents, options)
+      if (shrunk.length < file.contents.length) {
+        const pct = `${Math.round(shrunk.length * 100 / file.contents.length)}`.padStart(3, ' ')
+        fancyLog.info('shrinkr:', colors.green(`${pct}%`), file.path)
+        fs.writeFileSync(cacheFile, shrunk)
+        file.contents = shrunk
+      } else {
+        fancyLog.info('shrinkr:', colors.gray('100%'), file.path)
+        fs.writeFileSync(cacheFile, file.contents)
+      }
+    }
+
+    await responsive(this, file, cacheFile, options)
+
+    callback(null, file)
   }
 
-  const cacheFile = `${dirs.root}/${options.cacheDir ?? '.cache'}/${file.path.substr(file._base.length)}`
-  fs.mkdirSync(path.dirname(cacheFile), { recursive: true })
-  const cacheStat = fs.existsSync(cacheFile) ? fs.statSync(cacheFile) : {}
-
-  if (cacheStat.mtimeMs > file.stat.mtimeMs) {
-    const shrunk = fs.readFileSync(cacheFile)
-    if (shrunk.length < file.contents.length) {
-      const pct = `${Math.round(shrunk.length * 100 / file.contents.length)}`.padStart(3, ' ')
-      if (options.verbose) fancyLog.info('shrinkr:', colors.green(`${pct}%`), file.path, '[CACHED]')
-      file.contents = shrunk
-    } else {
-      if (options.verbose) fancyLog.info('shrinkr:', colors.gray('100%'), file.path, '[CACHED]')
-    }
-  } else {
-    const shrunk = await shrink(file.contents, options)
-    if (shrunk.length < file.contents.length) {
-      const pct = `${Math.round(shrunk.length * 100 / file.contents.length)}`.padStart(3, ' ')
-      fancyLog.info('shrinkr:', colors.green(`${pct}%`), file.path)
-      fs.writeFileSync(cacheFile, shrunk)
-      file.contents = shrunk
-    } else {
-      fancyLog.info('shrinkr:', colors.gray('100%'), file.path)
-      fs.writeFileSync(cacheFile, file.contents)
-    }
-  }
-
-  await responsive(this, file, cacheFile, options)
-
-  callback(null, file)
-}, callback => {
-  callback()
-})
+  return stream
+}
 
 /**
  * Generate responsive (smaller) image variants.
@@ -150,7 +157,7 @@ async function shrink (buffer, options) {
  * @returns {Buffer} New, hopefully smaller buffer.
  */
 function shrinkSVG (buffer) {
-  return Buffer.from(svgo.optimize(buffer, {}).data)
+  return Buffer.from(optimize(buffer, {}).data)
 }
 
 /**

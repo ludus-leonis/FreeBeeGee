@@ -23,8 +23,8 @@
 /// @access public
 ////
 
-// firefox filter direction + 180° degree bug
-@-moz-document url-prefix() {
+//
+@supports(-moz-appearance:none) {
   .is-r-180 {
     #{'--fbg-r'}: 180.015deg;
   }

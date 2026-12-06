@@ -24,6 +24,8 @@
 /// @access public
 ////
 
+@use 'sass:math';
+
 // sass-lint:disable no-color-literals
 
 $shadow-direction-origin: 120deg;
