@@ -118,7 +118,7 @@ export function route () {
       State.setServerInfo(info)
 
       if (info.version !== '$VERSION$') {
-        console.info('update', info.version, '$VERSION$')
+        console.info('update', info.version, '->', '$VERSION$')
         Error.runError('UPDATE')
       } else if (info.install ?? 0 > 1) {
         ViewInstaller.show(info.install)

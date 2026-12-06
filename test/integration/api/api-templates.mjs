@@ -187,6 +187,8 @@ function testApiSetupTutorial (api, room) {
  */
 function run (runner) {
   describe('API - snapshots', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('RPG', () => testApiSetupRPG(api, room))
       describe('Hex', () => testApiSetupHex(api, room))

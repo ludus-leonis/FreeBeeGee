@@ -4,10 +4,13 @@ Download current and previous releases from [https://github.com/ludus-leonis/Fre
 
 ## v0.25.0 - ??? ???
 
+* added PHP 8.6 support
 * moved cube pieces from token to other layer
 * fixed masked token size
 * improved table background image quality/resolution
+* updated Docker container to PHP 8.6
 * updated copyright year
+* removed PHP < 8.1 support
 
 ## v0.24.0 - Relieved Raven
 

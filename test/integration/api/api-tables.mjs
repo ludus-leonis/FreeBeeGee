@@ -244,6 +244,8 @@ function testApiUndo (api, room) {
  */
 function run (runner) {
   describe('API - tables', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('minimal tables', () => testApiMinimalTable(api, room))
       describe('invalid tables', () => testApiInvalidTable(api, room))

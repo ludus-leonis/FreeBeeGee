@@ -300,6 +300,8 @@ function testPasswordChange (api, room) {
  */
 function run (runner) {
   describe('API - auth', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('401 - no token', () => test401(api, room))
       describe('403 - invalid token', () => test403(api, room))

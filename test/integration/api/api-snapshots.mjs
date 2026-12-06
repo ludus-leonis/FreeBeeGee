@@ -496,6 +496,8 @@ function testApiSnapshotSize (api, room) {
  */
 function run (runner) {
   describe('API - snapshots', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('Classic', () => testApiSnapshotClassic(api, room))
       describe('RPG', () => testApiSnapshotRPG(api, room))

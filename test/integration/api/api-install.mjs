@@ -118,6 +118,8 @@ async function testDefaultPassword (root) {
  * @returns {Promise} Promise of completion of test.
  */
 async function testUpdateAvailable (root) {
+  await new Promise(resolve => setTimeout(resolve, 1100)) // avoid a cross-test racing condition on the .php file
+
   fs.renameSync(`${FBGdir}api/FreeBeeGeeAPI.php`, `${FBGdir}api/FreeBeeGeeAPI.php.bak`)
   const fbg = fs.readFileSync(`${FBGdir}api/FreeBeeGeeAPI.php.bak`, { encoding: 'utf8', flag: 'r' })
   fs.writeFileSync(`${FBGdir}api/FreeBeeGeeAPI.php`, fbg.replaceAll(Test.p.version, '2.3.4'))
@@ -144,6 +146,8 @@ function testReady (root) {
  */
 function run (runner) {
   describe('API - install', function () {
+    this.beforeEach(Test.touchPHP)
+
     afterEach(function () {
       for (const path of [
         `${FBGdir}api/FreeBeeGeeAPI.php`,
@@ -159,15 +163,15 @@ function run (runner) {
 
     runner((api, version) => {
       const root = api.replace(/api\/?/, '')
-      describe('self diagnosis', () => testApiIssues(api, ['74', '80', '81', '82', '83'].includes(version)))
+      describe('self diagnosis', () => testApiIssues(api, ['74', '80', '81', '82', '83', '84', '85', '86'].includes(version)))
 
       it('no .htaccess', () => testNoHtaccess(root))
       it('invalid .htaccess', () => testInvalidHtaccess(api, root))
       it('no mod_rewrite', () => testNoModRewrite(root))
       it('no JavaScript', () => testNoJs(root))
       it('default password', () => testDefaultPassword(root))
-      it('update available', () => testUpdateAvailable(root))
       it('ready', () => testReady(root))
+      it('update available', () => testUpdateAvailable(root)) // must be last, mangles FreeBeeGeeAPI.php
     })
   })
 }

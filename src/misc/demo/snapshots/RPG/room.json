@@ -1,10 +1,10 @@
 {
- "id": "OAmnPM92",
+ "id": "PZte8387",
  "name": "demoroomrpg",
  "engine": "2.6.1",
  "setup": {
   "engine": "2.6.0",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "type": "grid-square",
   "gridSize": 64,
   "gridWidth": 48,
@@ -944,48 +944,6 @@
     "media": [
      "_.bead.1x1x1.1.png"
     ]
-   },
-   {
-    "id": "oxCXA100",
-    "lid": [
-     "tNZWX100"
-    ],
-    "name": "_.cubeLarge",
-    "type": "token",
-    "d": 6,
-    "bg": "3",
-    "media": [
-     "_.cubeLarge.1x1x1x6.3.png"
-    ],
-    "mask": "_.cubeLarge.1x1xXx6.3.png"
-   },
-   {
-    "id": "oCYDx000",
-    "lid": [
-     "gVKN0000"
-    ],
-    "name": "_.cubeMedium",
-    "type": "token",
-    "d": 5,
-    "bg": "3",
-    "media": [
-     "_.cubeMedium.1x1x1x5.3.png"
-    ],
-    "mask": "_.cubeMedium.1x1xXx5.3.png"
-   },
-   {
-    "id": "mhvML100",
-    "lid": [
-     "THxo6000"
-    ],
-    "name": "_.cubeSmall",
-    "type": "token",
-    "d": 4,
-    "bg": "3",
-    "media": [
-     "_.cubeSmall.1x1x1x4.3.png"
-    ],
-    "mask": "_.cubeSmall.1x1xXx4.3.png"
    },
    {
     "id": "G8QAJ200",
@@ -3756,6 +3714,48 @@
    }
   ],
   "other": [
+   {
+    "id": "hrqk3200",
+    "lid": [
+     "lx7BF200"
+    ],
+    "name": "_.cubeLarge",
+    "type": "other",
+    "d": 6,
+    "bg": "3",
+    "media": [
+     "_.cubeLarge.1x1x1x6.3.png"
+    ],
+    "mask": "_.cubeLarge.1x1xXx6.3.png"
+   },
+   {
+    "id": "wAeA0200",
+    "lid": [
+     "ifd58200"
+    ],
+    "name": "_.cubeMedium",
+    "type": "other",
+    "d": 5,
+    "bg": "3",
+    "media": [
+     "_.cubeMedium.1x1x1x5.3.png"
+    ],
+    "mask": "_.cubeMedium.1x1xXx5.3.png"
+   },
+   {
+    "id": "HGypm200",
+    "lid": [
+     "z_o5g300"
+    ],
+    "name": "_.cubeSmall",
+    "type": "other",
+    "d": 4,
+    "bg": "3",
+    "media": [
+     "_.cubeSmall.1x1x1x4.3.png"
+    ],
+    "mask": "_.cubeSmall.1x1xXx4.3.png"
+   },
    {
     "id": "hFoyZ200",
     "lid": [

@@ -93,6 +93,8 @@ function testApiIssues (api, versionOK) {
  */
 function run (runner) {
   describe('API - server/system endpoints', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version) => {
       describe('API Server-Info', () => testApiServerInfo(api))
       describe('API Snapshots', () => testApiSnapshots(api))

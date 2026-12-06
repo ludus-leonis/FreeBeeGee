@@ -415,6 +415,8 @@ function testApiDigestHeader (api, room) {
  */
 function run (runner) {
   describe('API - digests', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('room digest', () => testApiRoomDigest(api, room))
       describe('table digest', () => testApiTableDigest(api, room))

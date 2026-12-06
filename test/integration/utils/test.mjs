@@ -57,10 +57,10 @@ export const snapshot = {
   _: { // asset count in system snapshot
     badge: 2,
     material: 5,
-    other: 16,
+    other: 19,
     sticker: 17,
     tile: 2,
-    token: 8
+    token: 5
   },
   classic: { // asset count in classic snapshot
     badge: 3,
@@ -178,7 +178,7 @@ export function jsonGet (api, path, payloadTests, status = 200, token = undefine
       .end(function (err, res) {
         expect(err, err && err.rawResponse).to.be.null
         expect(res, res.text).to.have.status(status)
-        expect(res, res.text).to.be.json
+        expect(res, res.text).to.be.json // will fail on purpose on PHP deprecation warnings, as they are text
         expect(res.body).to.be.not.null
         payloadTests(res.body)
         done()
@@ -544,4 +544,24 @@ export function zipToc (buffer) {
   })
 
   return entries
+}
+
+/**
+ * Touch all PHP files.
+ *
+ * Needed so that the PHP container re-evaluates Warnings/Deprecations for each call.
+ */
+export function touchPHP () {
+  const FBGdir = 'dist/FreeBeeGee/'
+
+  // force re-evaluation of php files
+  for (const path of [
+    `${FBGdir}api/FreeBeeGeeAPI.php`,
+    `${FBGdir}api/JSONRestAPI.php`
+  ]) {
+    if (fs.existsSync(path)) {
+      const now = new Date()
+      fs.utimesSync(path, now, now)
+    }
+  }
 }

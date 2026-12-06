@@ -1282,6 +1282,8 @@ function testApiDeletePieces (api, room) {
  */
 function run (runner) {
   describe('API - pieces', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('invalid pieces', () => testApiInvalidPiece(api, room))
       describe('minimal pieces', () => testApiMinimalPiece(api, room))

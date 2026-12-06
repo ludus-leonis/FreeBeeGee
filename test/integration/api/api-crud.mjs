@@ -685,6 +685,8 @@ function testApiCrudLos (api, room) {
  */
 function run (runner) {
   describe('API - CRUD roundtrips', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('CRUD room', () => testApiCrudRoom(api, room))
       describe('CRUD setup', () => testApiCrudSetup(api, room))

@@ -190,6 +190,8 @@ function testApiZipFull (api, room) {
  */
 function run (runner) {
   describe('API - uploads', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('ZIP upload - minimal', () => testApiZipMinimal(api, room))
       describe('ZIP upload - full', () => testApiZipFull(api, room))

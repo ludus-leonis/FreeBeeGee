@@ -6,14 +6,15 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 * [X] fix masked token size
 * [X] move cubes to higher layer
-* [ ] PHP 8.4 support
-* [ ] PHP 8.5 support
-* [ ] remove PHP 7.2/7.3 support
+* [X] PHP 8.6 support
+* [X] remove PHP < 8.1 support
 * [ ] build: minify js
 * [X] 2027 copyright
 * [X] higher background image res
+* [ ] defer loading in library window
 * [ ] increase height of classic wood boards
 * [ ] doubleclick opens edit modal
+* [ ] enter opens edit modal
 * [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
 * [ ] add transparent color option to png uploads (tile, sticker, token)
 * [ ] add transparent color edit option to Library Manager
@@ -25,6 +26,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
     * [X] fix masked token size
     * [ ] font Patrick Hand glyphbox error
     * [ ] fix unwanted rotation of pieces if not at default steps
+    * [ ] some border-/outline-/numbercolor combinations dont work
   * [ ] review docs
   * [ ] review tutorial
   * [ ] bump engine, version/codename & update CHANGELOG

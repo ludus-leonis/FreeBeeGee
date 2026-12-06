@@ -943,6 +943,8 @@ function testApiDeleteAsset (api, room) {
  */
 function run (runner) {
   describe('API - assets', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('create', () => testApiCreateAsset(api, room))
       describe('update (token)', () => testApiUpdateAssetToken(api, room))
