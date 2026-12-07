@@ -9,10 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18.x
+          node-version: 24.x
           cache: 'npm'
       - run: sudo apt install -y libimagequant-dev
       - run: npm ci
