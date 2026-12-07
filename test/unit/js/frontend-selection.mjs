@@ -27,7 +27,6 @@ import * as State from 'src/js/state/index.mjs'
 import * as Test from 'test/integration/utils/test.mjs'
 import { expect } from 'chai'
 
-
 describe('Frontend - selection.mjs', function () {
   beforeEach(function () {
     Test.setupTestData()

@@ -14,6 +14,7 @@ Download current and previous releases from [https://github.com/ludus-leonis/Fre
 
 * moved cube pieces from token to other layer
 * fixed masked token size
+* fixed piece rotation getting lost in edit modal when at non-setting-increment value
 * updated Docker container to PHP 8.6
 * updated copyright year
 

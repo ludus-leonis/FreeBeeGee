@@ -26,7 +26,6 @@ import * as Dom from 'src/js/view/room/tabletop/dom.mjs'
 import * as Test from 'test/integration/utils/test.mjs'
 import { expect } from 'chai'
 
-
 describe('Frontend - dom.mjs', function () {
   beforeEach(function () {
     Test.setupTestData()

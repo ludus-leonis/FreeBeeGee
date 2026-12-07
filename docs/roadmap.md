@@ -21,7 +21,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
   * [ ] bugfixes + refactoring
     * [X] fix masked token size
     * [ ] fix font Patrick Hand glyphbox error
-    * [ ] fix unwanted rotation of pieces if not at default steps
+    * [X] fix unwanted rotation of pieces if not at default steps
     * [ ] fix some border-/outline-/numbercolor combinations dont work
     * [ ] fix onLoad API exception in ui tests
   * [ ] review docs
@@ -39,6 +39,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [ ] allow room-timeout increase per room
 * [ ] add transparent color option to png uploads (tile, sticker, token)
 * [ ] add transparent color edit option to Library Manager
+* [ ] fix SCSS @import deprecations
 
 ### rather sooner (before v1)
 

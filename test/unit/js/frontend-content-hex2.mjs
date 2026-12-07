@@ -26,7 +26,6 @@ import * as Selection from 'src/js/view/room/tabletop/selection.mjs'
 import * as Test from 'test/integration/utils/test.mjs'
 import { expect } from 'chai'
 
-
 const pieceJSON = `
 {
   "id": "fe008a4d",

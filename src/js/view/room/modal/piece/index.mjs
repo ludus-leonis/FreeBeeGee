@@ -322,8 +322,15 @@ export function updateNumber (piece, updates) {
 export function setupRotate (piece) {
   const pieceR = _('#piece-r')
   const increment = State.getRoomPreference(State.PREF.PIECE_ROTATE)
+  if ((piece.r * 1.0 / increment) % 1 !== 0) {
+    // piece is at a non-preference increment rotation. keep it.
+    const option = _('option').create(`${piece.r}° !`)
+    option.value = Math.round(piece.r)
+    option.selected = true
+    pieceR.add(option)
+  }
   for (let r = 0; r < 360; r += increment) {
-    const option = _('option').create(r === 0 ? '0°' : r + '°')
+    const option = _('option').create(r === 0 ? '0°' : `${r}°`)
     option.value = r
     if (r === piece.r) option.selected = true
     pieceR.add(option)
