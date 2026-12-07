@@ -22,26 +22,13 @@ import * as Api from 'src/js/api/index.mjs'
 import * as Error from 'src/js/view/error.mjs'
 import * as Room from 'src/js/view/room/index.mjs'
 import * as State from 'src/js/state/index.mjs'
-import * as Tools from 'src/js/view/tools.mjs'
 import * as ViewCreate from 'src/js/view/create.mjs'
 import * as ViewInstaller from 'src/js/view/installer.mjs'
 import * as ViewJoin from 'src/js/view/join.mjs'
 import * as ViewPassword from 'src/js/view/password.mjs'
 
-// --- startup & page routing --------------------------------------------------
-
-if (typeof document !== 'undefined') { // don't run in non-browser (test) environments
-  document.onreadystatechange = function (event) {
-    if (document.readyState === 'complete') {
-      if (document.getElementById('tool-bcrypt')) {
-        return Tools.setupBcrypt()
-      }
-
-      // time to setup our routes
-      route()
-    }
-  }
-
+// -----------------------------------------------------------------------------
+if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', (visibilitychange) => {
     if (globalThis.hidden) {
       State.setTabActive(false)

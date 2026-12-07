@@ -17,17 +17,17 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
   * [X] bump dependencies
     * [X] fix/update standard.js linting
     * [X] update phptest/phpcs
-  * [ ] bugfixes + refactoring
+  * [X] bugfixes + refactoring
     * [X] fix masked token size
     * [X] fix font Patrick Hand glyphbox error
     * [X] fix unwanted rotation of pieces if not at default steps
     * [X] fix some border-/outline-/numbercolor combinations dont work
-    * [ ] fix onLoad API exception in ui tests
+    * [X] fix onLoad API exception in ui tests
   * [ ] review docs
   * [ ] review tutorial
   * [ ] bump engine, version/codename & update CHANGELOG
-  * [ ] review + run tests
-  * [ ] update screenshots
+  * [X] review + run tests
+  * [X] update screenshots
 
 ## Backlog
 
@@ -44,7 +44,6 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 * [ ] build: minify js, re-enable sourcemaps
 * [ ] minimap: tiles/token/sticker
-* [ ] update screenshots (new nav)
 * [ ] minimap: more details
 * [ ] refactor: typescript
 * [ ] sounds

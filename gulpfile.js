@@ -135,6 +135,7 @@ gulp.task('js-vendor', () => {
 
 gulp.task('js-main', () => {
   return replace(browserify([
+    'src/js/boot.mjs',
     'src/js/app.mjs',
     'src/js/view/room/hotkeys.mjs'
   ], {
