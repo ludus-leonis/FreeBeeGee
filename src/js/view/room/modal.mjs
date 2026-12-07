@@ -22,7 +22,8 @@
 import _ from 'src/js/lib/FreeDOM.mjs'
 import * as Sync from 'src/js/view/room/sync.mjs'
 
-let modal = null /** Currently open Bootstrap modal instance */
+let modal = null // Currently open Bootstrap modal instance
+let modalRecent = null // keeps 'modal' slightly longer to catch close events
 
 /**
  * Determine if the/a modal is currently open.
@@ -31,6 +32,15 @@ let modal = null /** Currently open Bootstrap modal instance */
  */
 export function isOpen () {
   return modal !== null
+}
+
+/**
+ * Determine if the/a modal was open just a moment ago.
+ *
+ * @returns {boolean} True, if a modal was open.
+ */
+export function wasOpen () {
+  return modalRecent !== null
 }
 
 /**
@@ -53,10 +63,11 @@ export function createRaw (html) {
     keyboard: true,
     focus: true
   })
+  modalRecent = modal
 
   node.on('wheel', wheel => { // disable mouse zoom
-    if (event.ctrlKey) {
-      event.preventDefault()
+    if (wheel.ctrlKey) {
+      wheel.preventDefault()
     }
   })
 
@@ -107,6 +118,7 @@ export function close () {
   if (isOpen()) {
     modal.dispose()
     modal = null
+    setTimeout(() => { modalRecent = null }, 100)
     _('#modal').delete()
     _('.modal-backdrop').delete()
   }

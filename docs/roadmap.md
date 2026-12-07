@@ -12,7 +12,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [X] higher background image res
 * [ ] increase height of classic wood boards
 * [ ] doubleclick opens edit modal
-* [ ] enter opens edit modal
+* [X] enter opens edit modal
 * [X] change shift-click to alt-click for laser pointer
 * [ ] pre-release
   * [X] bump dependencies

@@ -13,6 +13,7 @@ Download current and previous releases from [https://github.com/ludus-leonis/Fre
 
 ### Other changes
 
+* added Enter opens selected piece's edit modal
 * moved cube pieces from token to other layer
 * fixed masked token size
 * fixed piece rotation getting lost in edit modal when at non-setting-increment value

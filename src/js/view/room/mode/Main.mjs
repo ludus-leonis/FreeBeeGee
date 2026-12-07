@@ -23,6 +23,7 @@ import _ from 'src/js/lib/FreeDOM.mjs'
 import { Mode } from 'src/js/view/room/mode/_Mode.mjs'
 import * as Dom from 'src/js/view/room/tabletop/dom.mjs'
 import * as Icon from 'src/js/lib/icon.mjs'
+import * as Modal from 'src/js/view/room/modal.mjs'
 import * as ModalLibrary from 'src/js/view/room/library/index.mjs'
 import * as Mouse from 'src/js/view/room/mouse/index.mjs'
 import * as Room from 'src/js/view/room/index.mjs'
@@ -156,6 +157,9 @@ export class Main extends Mode {
         break
       case 'Paste': // dedicated copy key
         Selection.paste(Mouse.getMouseCoords())
+        break
+      case 'Enter':
+        if (!Modal.wasOpen()) Selection.edit() // bootstrap event does not consume 'ENTER' on modal close
         break
       case 'e': // edit
       case 'F2':
