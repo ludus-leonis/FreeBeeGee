@@ -23,6 +23,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
     * [X] fix unwanted rotation of pieces if not at default steps
     * [X] fix some border-/outline-/numbercolor combinations dont work
     * [X] fix onLoad API exception in ui tests
+    * [X] fix .htaccess to work better on php-fpm setups
   * [X] review docs
   * [X] review tutorial
   * [ ] bump engine, version/codename & update CHANGELOG
