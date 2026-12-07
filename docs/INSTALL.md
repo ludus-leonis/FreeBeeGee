@@ -8,7 +8,7 @@ See the [Troubleshooting](troubleshooting.md) instructions for additional help.
 
 ### Server
 
-* PHP 8.1+
+* PHP 8.1 - 8.6
   * required extensions: `zip`
 * Apache
   * required: `.htaccess`, `mod_rewrite`
