@@ -20,7 +20,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
     * [X] update phptest/phpcs
   * [ ] bugfixes + refactoring
     * [X] fix masked token size
-    * [ ] fix font Patrick Hand glyphbox error
+    * [X] fix font Patrick Hand glyphbox error
     * [X] fix unwanted rotation of pieces if not at default steps
     * [ ] fix some border-/outline-/numbercolor combinations dont work
     * [ ] fix onLoad API exception in ui tests
