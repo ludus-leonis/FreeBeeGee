@@ -13,7 +13,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [ ] increase height of classic wood boards
 * [ ] doubleclick opens edit modal
 * [ ] enter opens edit modal
-* [ ] swap shift-click for laser pointer with other combination, use shift-click for selection
+* [X] change shift-click to alt-click for laser pointer
 * [ ] pre-release
   * [X] bump dependencies
     * [X] fix/update standard.js linting

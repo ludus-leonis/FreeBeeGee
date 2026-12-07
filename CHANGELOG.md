@@ -8,6 +8,7 @@ Download current and previous releases from [https://github.com/ludus-leonis/Fre
 
 * added PHP 8.6 support
 * removed PHP < 8.1 support
+* changed laser-pointer from Shift-Click to Alt-Click
 * improved table background image quality/resolution
 
 ### Other changes

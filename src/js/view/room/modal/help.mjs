@@ -71,7 +71,7 @@ export function open () {
 
             <p>Use <span class="key">+</span>/<span class="key">-</span>  to zoom-in and zoom-out. Press <span class="key">F11</span> to toggle fullscreen.</p>
 
-            <p><strong>Shift-Click</strong> on the table to use a laser-pointer everyone will see for a few seconds.</p>
+            <p><strong>Alt-Click</strong>/<strong>Option-Click</strong> on the table to use a laser-pointer everyone will see for a few seconds.</p>
 
             <h2>Pieces</h2>
 

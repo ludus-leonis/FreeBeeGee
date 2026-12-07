@@ -205,7 +205,7 @@ export class Main extends Mode {
   }
 
   mousedown (mousedown) {
-    if (mousedown.button === 0 && mousedown.shiftKey) {
+    if (mousedown.button === 0 && mousedown.altKey) {
       Dom.pointTo(Mouse.getMouseCoords())
       return true
     }
