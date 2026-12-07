@@ -6,8 +6,9 @@ Download current and previous releases from [https://github.com/ludus-leonis/Fre
 
 ### Notable changes
 
-* added PHP 8.6 support
 * removed PHP < 8.1 support
+* added PHP 8.6 support
+* added Double-Click on Pieces opens Edit modal
 * changed laser-pointer from Shift-Click to Alt-Click
 * improved table background image quality/resolution
 

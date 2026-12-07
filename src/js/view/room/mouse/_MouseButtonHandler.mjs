@@ -21,29 +21,29 @@
 
 export class MouseButtonHandler {
   isPreDrag () { // drag initialized but not yet started - waiting for mouse down
-    console.error('Drag', 'isPreDrag() not implemented!')
+    console.error('MouseButtonHandler', 'isPreDrag() not implemented!')
     return false
   }
 
   isDragging () { // dragging in progress
-    console.error('Drag', 'isDragging() not implemented!')
+    console.error('MouseButtonHandler', 'isDragging() not implemented!')
     return true
   }
 
   push (mousedown) { // trigger dragging via mouse down
-    console.error('Drag', 'push() not implemented!')
+    console.error('MouseButtonHandler', 'push() not implemented!')
   }
 
   drag (mousemove) { // continue dragging while mouse is down
-    console.error('Drag', 'drag() not implemented!')
+    console.error('MouseButtonHandler', 'drag() not implemented!')
   }
 
   release (mouseup) { // successfully end drag
-    console.error('Drag', 'release() not implemented!')
+    console.error('MouseButtonHandler', 'release() not implemented!')
   }
 
   cancel () { // abort drag & revert to pre-drag
-    console.error('Drag', 'cancel() not implemented!')
+    console.error('MouseButtonHandler', 'cancel() not implemented!')
   }
 
   findParentPiece (node) { // if we clicked deeper inside a piece, bubble up to the piece itself

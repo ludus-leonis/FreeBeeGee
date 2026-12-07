@@ -10,8 +10,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [X] remove PHP < 8.1 support
 * [X] 2027 copyright
 * [X] higher background image res
-* [ ] increase height of classic wood boards
-* [ ] doubleclick opens edit modal
+* [X] Double-Click opens edit modal
 * [X] enter opens edit modal
 * [X] change shift-click to alt-click for laser pointer
 * [ ] pre-release
