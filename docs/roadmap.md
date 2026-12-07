@@ -14,13 +14,10 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [ ] doubleclick opens edit modal
 * [ ] enter opens edit modal
 * [ ] swap shift-click for laser pointer with other combination, use shift-click for selection
-* [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
-* [ ] add transparent color option to png uploads (tile, sticker, token)
-* [ ] add transparent color edit option to Library Manager
 * [ ] pre-release
-  * [ ] bump dependencies
+  * [X] bump dependencies
     * [X] fix/update standard.js linting
-    * [ ] update phptest
+    * [X] update phptest/phpcs
   * [ ] bugfixes + refactoring
     * [X] fix masked token size
     * [ ] fix font Patrick Hand glyphbox error
@@ -35,10 +32,17 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 ## Backlog
 
+### V0.25.0
+
+* [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
+* [ ] defer loading in library window
+* [ ] allow room-timeout increase per room
+* [ ] add transparent color option to png uploads (tile, sticker, token)
+* [ ] add transparent color edit option to Library Manager
+
 ### rather sooner (before v1)
 
 * [ ] build: minify js, re-enable sourcemaps
-* [ ] defer loading in library window
 * [ ] minimap: tiles/token/sticker
 * [ ] update screenshots (new nav)
 * [ ] minimap: more details
@@ -49,18 +53,13 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [ ] dicemat: don't roll dice on transparent parts
 * [ ] when dragging pieces, move those on top of the original piece too
 * [ ] plugin-hook
-* [ ] allow room-timeout increase per room
 * [ ] refactor: always use getFeatures([piece]) to check
 * [ ] refactor: test selectionFeatures() for mixed selections, e.g. .flip
 * [ ] refactor: always use numeric layer number in 'l' (no string translation)
 * [ ] refactor: frontend-state: test all State.xyz, all API endpoints
-* [ ] switch to PHP 8.3 for docker release
 * [ ] invert svg/decal on white
 * [ ] refactor: system asset flag instead of '_'
 * [ ] snapshot download for demo mode
-* [ ] doubleclick opens edit modal
-* [ ] plugin-hook
-* [ ] bug: font Patrick Hand glyphbox error
 * [ ] library editor: replace media/side
 * [ ] ui: decks/stacks
 * [ ] simplify/automate more deployment steps (ongoing)
