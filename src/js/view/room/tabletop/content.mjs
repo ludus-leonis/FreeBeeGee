@@ -1084,6 +1084,7 @@ function populateAssetDefaults (asset) {
  */
 export function populatePieceDefaults (piece, headers = null) {
   const colors = State.getSetup()?.colors ?? []
+  const borders = State.getSetup()?.borders ?? []
 
   piece.l = layerToName(piece.l ?? 0)
   piece.w = piece.w ?? 1
@@ -1093,7 +1094,7 @@ export function populatePieceDefaults (piece, headers = null) {
   piece.c[0] = piece.c[0] ?? 0
   piece.c[0] = piece.c[0] <= colors.length ? piece.c[0] : 0
   piece.c[1] = piece.c[1] ?? 0
-  piece.c[1] = piece.c[1] <= colors.length ? piece.c[1] : 0
+  piece.c[1] = piece.c[1] <= borders.length ? piece.c[1] : 0
   piece.r = piece.r ?? 0
   piece.n = piece.n ?? 0
   piece.t = piece.t ?? []

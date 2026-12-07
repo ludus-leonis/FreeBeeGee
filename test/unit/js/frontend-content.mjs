@@ -387,6 +387,22 @@ describe('Frontend - content.mjs', function () {
     expect(p2._meta.originOffsetXPx).to.be.eql(0)
     expect(p2._meta.originOffsetYPx).to.be.eql(0)
     expect(p2._meta.feature).to.be.eql('DISCARD')
+
+    const p3 = Content.populatePieceDefaults({ ...Test.data.pieceMinimal(), a: 'XXXXXXXX', c: [99, 99] }, headers())
+    expect(p3.c[0]).to.be.eql(0)
+    expect(p3.c[1]).to.be.eql(0)
+
+    const p4 = Content.populatePieceDefaults({ ...Test.data.pieceMinimal(), a: 'XXXXXXXX', c: [2, 5] }, headers())
+    expect(p4.c[0]).to.be.eql(2)
+    expect(p4.c[1]).to.be.eql(5)
+
+    const p5 = Content.populatePieceDefaults({ ...Test.data.pieceMinimal(), a: 'XXXXXXXX', c: [2, 99] }, headers())
+    expect(p5.c[0]).to.be.eql(2)
+    expect(p5.c[1]).to.be.eql(0)
+
+    const p6 = Content.populatePieceDefaults({ ...Test.data.pieceMinimal(), a: 'XXXXXXXX', c: [99, 5] }, headers())
+    expect(p6.c[0]).to.be.eql(0)
+    expect(p6.c[1]).to.be.eql(5)
   })
 
   it('populatePiecesDefaults()', function () {
