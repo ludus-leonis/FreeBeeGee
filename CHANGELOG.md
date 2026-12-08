@@ -17,6 +17,7 @@ Download current and previous releases from [https://github.com/ludus-leonis/Fre
 * added Enter opens selected piece's edit modal
 * moved cube pieces from token to other layer
 * fixed masked token size
+* fixed masked token labels to be centered
 * fixed piece rotation getting lost in edit modal when at non-setting-increment value
 * fixed some token border-/outline combinations not working
 * fixed Patrick Hand glyph warning

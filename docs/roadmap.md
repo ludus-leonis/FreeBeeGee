@@ -13,6 +13,8 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [X] Double-Click opens edit modal
 * [X] enter opens edit modal
 * [X] change shift-click to alt-click for laser pointer
+* [ ] no numbers on .has-mask tokens (+ui)
+* [X] vertically center label on masked tokens
 * [ ] pre-release
   * [X] bump dependencies
     * [X] fix/update standard.js linting
@@ -26,7 +28,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
     * [X] fix .htaccess to work better on php-fpm setups
   * [X] review docs
   * [X] review tutorial
-  * [ ] bump engine, version/codename & update CHANGELOG
+  * [X] bump engine, version/codename & update CHANGELOG
   * [X] review + run tests
   * [X] update screenshots
 
@@ -34,6 +36,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 ### V0.25.0
 
+* [ ] move from gulp-sass to script:sass
 * [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
 * [ ] defer loading in library window
 * [ ] allow room-timeout increase per room

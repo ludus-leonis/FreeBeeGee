@@ -137,6 +137,11 @@
     border-radius: 0;
     margin: 0;
 
+    .label {
+      margin: 0 !important; // sass-lint:disable-line no-important
+      transform-origin: center !important; // sass-lint:disable-line no-important
+    }
+
     @for $x from 1 through 32 {
       &.is-w-#{$x} {
         width: zoom(calc($x * $piece-tile-size));
