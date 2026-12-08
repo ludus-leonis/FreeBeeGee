@@ -912,7 +912,7 @@ export function getFeatures (pieces) {
     }
     if (!piece._meta?.hasColor) features.color = false
     if (!piece._meta?.hasBorder) features.border = false
-    if (piece.l !== LAYER.TOKEN) features.number = false
+    if (piece.l !== LAYER.TOKEN || piece._meta.mask) features.number = false
 
     if ((piece._meta?.sides ?? 1) + (piece._meta?.sidesExtra ?? 0) <= 1) features.flip = false
     if (semi.includes(piece._meta?.feature)) features.flip = false
@@ -1125,15 +1125,20 @@ export function populatePieceDefaults (piece, headers = null) {
   const asset = findAsset(piece.a)
   if (asset) {
     const bgImage = Dom.getAssetURL(asset, asset.base ? -1 : piece.s)
-    if (bgImage.match(/(png|svg)$/i)) piece._meta.mask = bgImage
-    if (asset.mask) piece._meta.mask = Dom.getAssetURL(asset, -2)
-    if (piece.l === LAYER.TOKEN && piece.w <= 8 && piece.h <= 8) piece._meta.mask = `img/mask/token-${piece.w}x${piece.h}.svg`
+    if (asset.mask) {
+      // explicit mask / X-file
+      piece._meta.mask = Dom.getAssetURL(asset, -2)
+    } else if (piece.l !== LAYER.TOKEN && bgImage.match(/(png|svg)$/i)) {
+      // transparent file formats = implicit mask
+      piece._meta.mask = bgImage
+    }
     piece._meta.sides = asset.media.length ?? 1
     piece._meta.sidesExtra = (piece.l === LAYER.TOKEN && piece._meta.sides === 1) ? 1 : 0
 
     if (piece.l === LAYER.OTHER && asset.w === 1 && asset.h === 1) {
       piece._meta.feature = FEATURE.DICE
     }
+    // if (piece.l !== LAYER.TOKEN || piece._meta.mask) features.number = false
 
     switch (asset.name) {
       case '_.dicemat':

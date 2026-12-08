@@ -13,7 +13,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 * [X] Double-Click opens edit modal
 * [X] enter opens edit modal
 * [X] change shift-click to alt-click for laser pointer
-* [ ] no numbers on .has-mask tokens (+ui)
+* [X] disable numbers on .has-mask tokens (+ui)
 * [X] vertically center label on masked tokens
 * [ ] pre-release
   * [X] bump dependencies
