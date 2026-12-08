@@ -24,6 +24,7 @@ Download current and previous releases from [https://github.com/ludus-leonis/Fre
 * fixed Patrick Hand glyph warning
 * updated Docker container to PHP 8.6
 * updated copyright year
+* switched from gulp-scss to native scss, improved css file size (minify)
 
 
 ## v0.24.0 - Relieved Raven

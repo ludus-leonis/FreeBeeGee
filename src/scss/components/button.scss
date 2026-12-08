@@ -23,7 +23,7 @@
 /// @access public
 ////
 
-@import '../../../node_modules/bootstrap/scss/buttons';
+@import 'bootstrap/scss/buttons';
 
 @mixin button-color($color-text, $color-bg, $color-border) {
   $btn-primary-glow: rgba($color-border, 0.25);

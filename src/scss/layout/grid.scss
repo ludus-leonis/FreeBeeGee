@@ -23,8 +23,8 @@
 /// @access public
 ////
 
-@import '../../node_modules/bootstrap/scss/bootstrap-grid';
-@import '../../node_modules/bootstrap/scss/mixins/breakpoints';
+@import 'bootstrap/scss/bootstrap-grid';
+@import 'bootstrap/scss/mixins/breakpoints';
 
 // mimick bs visibility helpers
 $fbg-breakpoints: sm, md, lg, xl, xxl;

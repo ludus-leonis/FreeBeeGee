@@ -20,6 +20,8 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
     * [X] fix/update standard.js linting
     * [X] update phptest/phpcs
   * [X] bugfixes + refactoring
+    * [X] move from gulp-sass to script:sass
+    * [X] minify css
     * [X] fix masked token size
     * [X] fix font Patrick Hand glyphbox error
     * [X] fix unwanted rotation of pieces if not at default steps
@@ -36,7 +38,6 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 ### V0.25.0
 
-* [ ] move from gulp-sass to script:sass
 * [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
 * [ ] defer loading in library window
 * [ ] allow room-timeout increase per room

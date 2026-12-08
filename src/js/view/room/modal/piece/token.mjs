@@ -93,8 +93,6 @@ function getModalToken (piece) {
     otherClass = 'col-lg-2'
   }
 
-  console.log(piece._meta)
-
   if (piece._meta.mask) {
     labelClass = ''
     numberClass = 'd-none'

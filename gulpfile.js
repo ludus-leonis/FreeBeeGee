@@ -22,7 +22,6 @@ import { readFileSync } from 'fs'
 import { deleteSync } from 'del'
 
 import * as gulp from 'gulp'
-import autoprefixer from 'gulp-autoprefixer'
 import changed from 'gulp-changed'
 import concat from 'gulp-concat'
 import browserify from 'browserify'
@@ -30,14 +29,9 @@ import gzip from 'gulp-gzip'
 import repl from 'gulp-replace'
 import shrinkr from 'shrinkr'
 import sort from 'gulp-sort'
-// import sourcemaps from 'gulp-sourcemaps'
 import tar from 'gulp-tar'
 import zip from 'gulp-zip'
 import vinylSource from 'vinyl-source-stream'
-
-import * as dartSass from 'sass'
-import gulpSass from 'gulp-sass'
-const sass = gulpSass(dartSass)
 
 const rnd = Math.floor(Math.random() * 10000000)
 const p = JSON.parse(readFileSync('./package.json'))
@@ -149,21 +143,6 @@ gulp.task('js-main', () => {
     .pipe(gulp.dest(dirs.site))
 })
 
-gulp.task('sass', () => {
-  return replace(gulp.src([
-    'src/scss/style.scss'
-  ]))
-    // .pipe(sourcemaps.init())
-    .pipe(concat('style.css'))
-    .pipe(sass({
-      outputStyle: 'compressed',
-      quietDeps: true
-    }))
-    .pipe(autoprefixer({ cascade: false }))
-    // .pipe(sourcemaps.write('./'))
-    .pipe(gulp.dest(dirs.site))
-})
-
 gulp.task('php', () => {
   // todo: run php -l
   return replace(gulp.src([
@@ -266,7 +245,6 @@ function snapshot (name, minimize = false) {
 
 gulp.task('dist', gulp.parallel(
   'js-main',
-  'sass',
   'html',
   'js-vendor',
   'php',
@@ -408,7 +386,6 @@ gulp.task('demo', gulp.series('clean', () => {
   return gulp.src('tools', { encoding: false })
 }, gulp.parallel(
   'js-main',
-  'sass',
   'html',
   'js-vendor',
   demo('Classic'),
@@ -444,7 +421,6 @@ gulp.task('default', gulp.series('dist'))
 // --- dev targets -------------------------------------------------------------
 
 gulp.task('watch', gulp.series('dist', function () {
-  gulp.watch('src/scss/**/*scss', gulp.series('sass'))
   gulp.watch('src/js/**/*js', gulp.series('js-main'))
   gulp.watch('src/php/**/*php', gulp.series('php'))
 }))
