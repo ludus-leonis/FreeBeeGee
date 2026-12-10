@@ -44,15 +44,19 @@ const subdir = '' // '/xyz/abc'
 const dirs = {
   build: 'dist',
   site: 'dist/' + p.name + subdir,
-  demo: 'dist/' + p.name + subdir + '/demo',
+  demo: 'dist/demo/',
   docs: 'dist/docs/',
   cache: '.cache'
 }
 
+// --- clean targets -----------------------------------------------------------
+
 gulp.task('clean', () => {
   deleteSync([
-    `${dirs.build}/${p.name}/**/*`,
-    `${dirs.build}/${p.name}/**/.*`,
+    `${dirs.site}/**/*`,
+    `${dirs.site}/**/.*`,
+    `${dirs.demo}/**/*`,
+    `${dirs.demo}/**/.*`,
     `${dirs.build}/*zip`,
     `${dirs.build}/*gz`
   ])
@@ -243,20 +247,12 @@ function snapshot (name, minimize = false) {
   })
 }
 
-gulp.task('dist', gulp.parallel(
-  'js-main',
-  'html',
-  'js-vendor',
-  'php',
+gulp.task('snapshots', gulp.parallel(
   snapshot('RPG'),
   snapshot('Hex'),
   snapshot('Classic'),
   snapshot('Tutorial'),
-  snapshot('_'),
-  'fonts',
-  'img',
-  'favicon',
-  'system'
+  snapshot('_')
 ))
 
 // --- testing targets ---------------------------------------------------------
@@ -273,25 +269,6 @@ gulp.task('test-zips', gulp.parallel(() => {
   return replace(gulp.src(['test/data/snapshots/extra/**/*'], { encoding: false }))
     .pipe(zip('extra.zip'))
     .pipe(gulp.dest(dirs.cache + '/snapshots'))
-}))
-
-gulp.task('dist-test', gulp.series('clean', 'test-zips', 'dist', () => {
-  return replace(gulp.src(['test/data/server.json']))
-    .pipe(gulp.dest(dirs.site + '/api/data'))
-}))
-
-gulp.task('dist-test-api', gulp.series('clean', 'test-zips', gulp.parallel( // only run php stuff
-  'php',
-  snapshot('RPG', false),
-  snapshot('Hex', false),
-  snapshot('Classic', false),
-  snapshot('Tutorial', false),
-  snapshot('_', false)
-), () => {
-  return replace(gulp.src([
-    'test/data/server.json'
-  ]))
-    .pipe(gulp.dest(dirs.site + '/api/data'))
 }))
 
 // --- release targets ---------------------------------------------------------
@@ -331,10 +308,7 @@ gulp.task('package-zip', function () {
     .pipe(gulp.dest(dirs.build))
 })
 
-gulp.task('release', gulp.series(
-  'clean',
-  'clean-cache',
-  'dist',
+gulp.task('zip', gulp.series(
   'package-tgz',
   'package-tgz-current',
   'package-zip'
@@ -412,15 +386,4 @@ gulp.task('demo', gulp.series('clean', () => {
     `${dirs.site}/.htaccess*`
   ], { encoding: false })
     .pipe(gulp.dest(`${dirs.build}/demo`))
-}))
-
-// --- default target ----------------------------------------------------------
-
-gulp.task('default', gulp.series('dist'))
-
-// --- dev targets -------------------------------------------------------------
-
-gulp.task('watch', gulp.series('dist', function () {
-  gulp.watch('src/js/**/*js', gulp.series('js-main'))
-  gulp.watch('src/php/**/*php', gulp.series('php'))
 }))

@@ -22,6 +22,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
   * [X] bugfixes + refactoring
     * [X] move from gulp-sass to script:sass
     * [X] minify css
+    * [X] clean up build package.json/gulp targets
     * [X] fix masked token size
     * [X] fix font Patrick Hand glyphbox error
     * [X] fix unwanted rotation of pieces if not at default steps
@@ -36,14 +37,15 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 ## Backlog
 
-### V0.25.0
+### v0.25.0
 
 * [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
 * [ ] defer loading in library window
 * [ ] allow room-timeout increase per room
 * [ ] add transparent color option to png uploads (tile, sticker, token)
 * [ ] add transparent color edit option to Library Manager
-* [ ] fix SCSS @import deprecations
+* [ ] refactor: add test js/css/php/artifact files of all major tasks are there
+* [ ] refactor: fix SCSS @import deprecations
 
 ### rather sooner (before v1)
 

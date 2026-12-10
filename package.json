@@ -1,10 +1,10 @@
 {
   "name": "FreeBeeGee",
-  "version": "0.24.1-dev1",
+  "version": "0.24.1",
   "versionEngine": "2.6.1",
   "type": "module",
   "codename": "Dreaming Donkey",
-  "description": "A virtual tabletop for board games and RPGs.",
+  "description": "A virtual tabletop (VTT) for board games and RPGs.",
   "engines": {
     "npm": ">=10.0.0",
     "node": ">=22.0.0"
@@ -19,37 +19,45 @@
     "url": "https://github.com/ludus-leonis/FreeBeeGee/issues"
   },
   "scripts": {
-    "clean": "gulp clean",
-    "clean:cache": "gulp clean clean-cache",
-    "dist": "npm-run-all clean dist:scss dist:legacy",
-    "dist:legacy": "gulp dist",
-    "dist:js": "gulp js-main",
-    "dist:php": "gulp php",
-    "dist:test": "gulp dist-test",
-    "dist:scss": "npm-run-all dist:scss:build dist:scss:post",
-    "dist:scss:build": "sass --quiet-deps --load-path node_modules --no-source-map --style=compressed src/scss/style.scss:dist/FreeBeeGee/style.css",
-    "dist:scss:post": "postcss dist/FreeBeeGee/style.css --no-map --use autoprefixer --replace",
-    "release": "npm-run-all release:build release:docker",
-    "release:build": "gulp release",
-    "release:demo": "npm-run-all dist:test release:demo:generate dist:scss release:demo:build",
-    "release:demo:generate": "mocha test/demo",
-    "release:demo:build": "gulp demo",
+    "gulp:clean": "gulp clean",
+    "gulp:clean-cache": "gulp clean-cache",
+    "gulp:zip": "gulp zip",
+    "gulp:zip:test": "gulp test-zips",
+
+    "clean": "npm-run-all gulp:clean gulp:clean-cache",
+
+    "build:scss": "npm-run-all build:scss:build build:scss:post",
+    "build:scss:build": "sass --quiet-deps --load-path node_modules --no-source-map --style=compressed src/scss/style.scss:dist/FreeBeeGee/style.css",
+    "build:scss:post": "postcss dist/FreeBeeGee/style.css --no-map --use autoprefixer --replace",
+
+    "dist": "npm-run-all build:scss dist:gulp",
+    "dist:gulp": "gulp js-main js-vendor html php fonts system img favicon snapshots",
+    "dist:test": "npm-run-all gulp:zip:test dist dist:test:*",
+    "dist:test:json": "cp test/data/server.json dist/FreeBeeGee/api/data/server.json",
+
+    "release": "npm-run-all gulp:clean gulp:clean-cache dist gulp:zip release:docker",
     "release:docker": "npm-run-all release:docker:version release:docker:latest",
     "release:docker:version": "docker build --pull --no-cache -t ghcr.io/ludus-leonis/freebeegee:$npm_package_version .",
     "release:docker:latest": "docker tag ghcr.io/ludus-leonis/freebeegee:$npm_package_version ghcr.io/ludus-leonis/freebeegee:latest",
+    "release:demo": "npm-run-all dist:test release:demo:generate release:demo:build build:scss",
+    "release:demo:generate": "mocha test/demo",
+    "release:demo:build": "gulp demo",
+
     "lint": "npm-run-all --parallel lint:*",
     "lint:js": "eslint src/js/ tools/gulp/shrinkr/index.js *.js *.mjs",
     "lint:sass": "stylelint 'src/scss/**/*.scss'",
     "lint:php": "php tools/phpcs.phar --standard=PSR12 src/php/",
+
     "test": "npm-run-all test:unit test:api",
-    "test:api": "npm-run-all clean:cache dist:test test:api:all",
+    "test:api": "npm-run-all gulp:clean gulp:clean-cache dist:test test:api:all",
     "test:api:all": "mocha test/integration/runner-all.mjs",
     "test:api:latest": "mocha test/integration/runner-latest.mjs",
-    "test:unit": "npm-run-all clean:cache dist:test test:unit:php test:unit:js",
+    "test:unit": "npm-run-all gulp:clean gulp:clean-cache dist:test test:unit:php test:unit:js",
     "test:unit:js": "mocha test/unit/js",
     "test:unit:php": "php tools/phpunit-12.phar test/unit/php",
     "test:docker:api": "mocha test/integration/runner-docker.mjs",
     "test:docker:ui": "mocha -r global-jsdom/register test/integration/runner-docker-ui.mjs",
+
     "gulp": "gulp",
     "mocha": "mocha"
   },
