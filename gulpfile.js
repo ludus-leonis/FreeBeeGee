@@ -18,7 +18,7 @@
  * along with FreeBeeGee. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { readFileSync } from 'fs'
+import * as fs from 'fs'
 import { deleteSync } from 'del'
 
 import * as gulp from 'gulp'
@@ -34,7 +34,7 @@ import zip from 'gulp-zip'
 import vinylSource from 'vinyl-source-stream'
 
 const rnd = Math.floor(Math.random() * 10000000)
-const p = JSON.parse(readFileSync('./package.json'))
+const p = JSON.parse(fs.readFileSync('./package.json'))
 
 let demomode = false
 let site = './'
@@ -148,7 +148,7 @@ gulp.task('js-main', () => {
 })
 
 gulp.task('php', () => {
-  // todo: run php -l
+  fs.mkdirSync(dirs.site + '/api/data', { recursive: true })
   return replace(gulp.src([
     'src/php/**/.*',
     'src/php/**/*'
