@@ -1,5 +1,5 @@
 /**
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *
@@ -30,7 +30,7 @@ import * as Content from 'src/js/view/room/tabletop/content.mjs'
 
 import * as Test from 'test/integration/utils/test.mjs'
 
-const expect = Test.expect
+import { expect } from 'chai'
 
 // -----------------------------------------------------------------------------
 
@@ -943,6 +943,8 @@ function testApiDeleteAsset (api, room) {
  */
 function run (runner) {
   describe('API - assets', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('create', () => testApiCreateAsset(api, room))
       describe('update (token)', () => testApiUpdateAssetToken(api, room))

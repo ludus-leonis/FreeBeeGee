@@ -3,7 +3,7 @@
  *       pieces. Does not do any API calls, only operates on pre-downloaded
  *       data. Does not know about DOM/nodes.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.
@@ -912,7 +912,7 @@ export function getFeatures (pieces) {
     }
     if (!piece._meta?.hasColor) features.color = false
     if (!piece._meta?.hasBorder) features.border = false
-    if (piece.l !== LAYER.TOKEN) features.number = false
+    if (piece.l !== LAYER.TOKEN || piece._meta.mask) features.number = false
 
     if ((piece._meta?.sides ?? 1) + (piece._meta?.sidesExtra ?? 0) <= 1) features.flip = false
     if (semi.includes(piece._meta?.feature)) features.flip = false
@@ -1084,6 +1084,7 @@ function populateAssetDefaults (asset) {
  */
 export function populatePieceDefaults (piece, headers = null) {
   const colors = State.getSetup()?.colors ?? []
+  const borders = State.getSetup()?.borders ?? []
 
   piece.l = layerToName(piece.l ?? 0)
   piece.w = piece.w ?? 1
@@ -1093,7 +1094,7 @@ export function populatePieceDefaults (piece, headers = null) {
   piece.c[0] = piece.c[0] ?? 0
   piece.c[0] = piece.c[0] <= colors.length ? piece.c[0] : 0
   piece.c[1] = piece.c[1] ?? 0
-  piece.c[1] = piece.c[1] <= colors.length ? piece.c[1] : 0
+  piece.c[1] = piece.c[1] <= borders.length ? piece.c[1] : 0
   piece.r = piece.r ?? 0
   piece.n = piece.n ?? 0
   piece.t = piece.t ?? []
@@ -1124,15 +1125,20 @@ export function populatePieceDefaults (piece, headers = null) {
   const asset = findAsset(piece.a)
   if (asset) {
     const bgImage = Dom.getAssetURL(asset, asset.base ? -1 : piece.s)
-    if (bgImage.match(/(png|svg)$/i)) piece._meta.mask = bgImage
-    if (asset.mask) piece._meta.mask = Dom.getAssetURL(asset, -2)
-    if (piece.l === LAYER.TOKEN && piece.w <= 8 && piece.h <= 8) piece._meta.mask = `img/mask/token-${piece.w}x${piece.h}.svg`
+    if (asset.mask) {
+      // explicit mask / X-file
+      piece._meta.mask = Dom.getAssetURL(asset, -2)
+    } else if (piece.l !== LAYER.TOKEN && bgImage.match(/(png|svg)$/i)) {
+      // transparent file formats = implicit mask
+      piece._meta.mask = bgImage
+    }
     piece._meta.sides = asset.media.length ?? 1
     piece._meta.sidesExtra = (piece.l === LAYER.TOKEN && piece._meta.sides === 1) ? 1 : 0
 
     if (piece.l === LAYER.OTHER && asset.w === 1 && asset.h === 1) {
       piece._meta.feature = FEATURE.DICE
     }
+    // if (piece.l !== LAYER.TOKEN || piece._meta.mask) features.number = false
 
     switch (asset.name) {
       case '_.dicemat':

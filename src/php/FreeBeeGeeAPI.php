@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Copyright 2021-2023 Markus Leupold-Löwenthal
+ * Copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *
@@ -394,11 +394,11 @@ class FreeBeeGeeAPI
      *
      * Done by counting the sub-folders in the ../rooms/ folder.
      *
-     * @param string $json (Optional) server.json to avoid re-reading it in some cases.
+     * @param object $json (Optional) server.json to avoid re-reading it in some cases.
      * @return int Number of currently free rooms.
      */
     private function getFreeRooms(
-        $json = null
+        ?object $json = null
     ) {
         if ($json === null) {
             $json = $this->getServerConfig();
@@ -1240,7 +1240,7 @@ class FreeBeeGeeAPI
     public function cleanupTable(
         array $table,
         bool $assignIds = false,
-        object $library = null
+        ?object $library = null
     ): array {
         $clean = [];
         foreach ($table as $piece) {
@@ -1279,7 +1279,7 @@ class FreeBeeGeeAPI
     public function cleanupPiece(
         object $piece,
         bool $assignId = false,
-        object $library = null
+        ?object $library = null
     ): object {
         $out = new \stdClass();
 
@@ -2287,7 +2287,7 @@ class FreeBeeGeeAPI
      * @param string $roomName Optional room name, e.g. 'darkEscapingQuelea'.
      */
     public function assertFilePermissions(
-        $roomName = null
+        ?string $roomName = null
     ) {
         $roomsDir = $this->api->getDataDir('/rooms/');
         $this->assertWritable('');
@@ -3010,7 +3010,7 @@ class FreeBeeGeeAPI
      * @returns {String} A random ID.
      */
     public static function generateId(
-        int $seed = null
+        ?int $seed = null
     ) {
         return JSONRestAPI::id64($seed);
     }

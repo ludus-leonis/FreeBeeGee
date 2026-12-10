@@ -1,5 +1,5 @@
 /**
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *
@@ -24,7 +24,7 @@ import * as Content from 'src/js/view/room/tabletop/content.mjs'
 import * as Dom from 'src/js/view/room/tabletop/dom.mjs'
 
 import * as Test from 'test/integration/utils/test.mjs'
-const expect = Test.expect
+import { expect } from 'chai'
 
 describe('Frontend - dom.mjs', function () {
   beforeEach(function () {

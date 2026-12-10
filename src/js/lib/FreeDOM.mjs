@@ -1,7 +1,7 @@
 /**
  * @file DOM manipulation helpers.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @version 1.1.0
  * @license AGPL-3.0-or-later
  *
@@ -69,7 +69,7 @@ class FreeDOM {
    * Will stop further execution on fatal errors.
    *
    * @param {string} message Text for the Error() object.
-   * @throws Error message with '_:' prefix.
+   * @throws {Error} Error message with '_:' prefix.
    */
   _error (message) {
     throw new Error('_: ' + message)
@@ -388,7 +388,7 @@ class FreeDOM {
    * Get the first matching node.
    *
    * @returns {Element} First node.
-   * @throws Error, if no node is selected.
+   * @throws {Error} Error, if no node is selected.
    */
   node () { // get first node
     const nodes = this._getNodes()
@@ -515,7 +515,7 @@ class FreeDOM {
    * Return the value of all selected nodes - usually <inputs>. Fall back to
    * placeholder (if any) if the value is empty.
    *
-   * @returns {any[]} Array of node.value's or node.placeholder's.
+   * @returns {*[]} Array of node.value's or node.placeholder's.
    */
   valueOrPlaceholder () {
     const value = this.value.trim()

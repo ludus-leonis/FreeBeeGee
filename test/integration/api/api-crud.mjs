@@ -1,5 +1,5 @@
 /**
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *
@@ -28,7 +28,7 @@ import * as Content from 'src/js/view/room/tabletop/content.mjs'
 
 import * as Test from 'test/integration/utils/test.mjs'
 
-const expect = Test.expect
+import { expect } from 'chai'
 
 // -----------------------------------------------------------------------------
 
@@ -685,6 +685,8 @@ function testApiCrudLos (api, room) {
  */
 function run (runner) {
   describe('API - CRUD roundtrips', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('CRUD room', () => testApiCrudRoom(api, room))
       describe('CRUD setup', () => testApiCrudSetup(api, room))

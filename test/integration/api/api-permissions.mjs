@@ -1,5 +1,5 @@
 /**
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *
@@ -28,7 +28,7 @@ import shajs from 'sha.js'
 
 import * as Test from 'test/integration/utils/test.mjs'
 
-const expect = Test.expect
+import { expect } from 'chai'
 
 // -----------------------------------------------------------------------------
 
@@ -300,6 +300,8 @@ function testPasswordChange (api, room) {
  */
 function run (runner) {
   describe('API - auth', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('401 - no token', () => test401(api, room))
       describe('403 - invalid token', () => test403(api, room))

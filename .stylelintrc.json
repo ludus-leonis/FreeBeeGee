@@ -1,7 +1,7 @@
 {
   "extends": [
     "stylelint-config-standard",
-    "stylelint-config-recommended",
+    "stylelint-config-recommended-scss",
     "stylelint-config-sass-guidelines"
   ],
   "plugins": [
@@ -9,20 +9,12 @@
     "stylelint-order"
   ],
   "rules": {
-    "alpha-value-notation": null,
-    "at-rule-empty-line-before": null,
-    "color-function-notation": null,
-    "function-no-unknown": null,
     "import-notation": null,
-    "no-descending-specificity": null,
-    "no-invalid-position-at-import-rule": null,
     "selector-no-qualifying-type": null,
-    "scss/no-global-function-names": null,
+    "scss/comment-no-empty": null,
 
     "order/properties-alphabetical-order": true,
-
     "max-nesting-depth": 4,
-    "selector-max-compound-selectors": 10,
-    "at-rule-no-vendor-prefix": null
+    "selector-max-compound-selectors": 10
   }
 }

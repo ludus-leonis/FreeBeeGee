@@ -3,7 +3,7 @@
  *       changes to the API but is not in charge of syncing the state back.
  *       Might cache some values in the browser store.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.
@@ -196,7 +196,7 @@ export function getBackground () {
 /**
  * Get a human readable name for an asset's bg value.
  *
- * @param {any} backgroundColor A bg value.
+ * @param {*} backgroundColor A bg value.
  * @returns {string} Label for the UI.
  */
 export function getColorLabel (backgroundColor) {

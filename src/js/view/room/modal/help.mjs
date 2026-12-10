@@ -1,7 +1,7 @@
 /**
  * @file Handles the help/about modal.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.
@@ -19,7 +19,7 @@
  * along with FreeBeeGee. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { marked } from '../../../../../node_modules/marked/lib/marked.cjs' // path needed for babel
+import { marked } from 'marked'
 
 import _ from 'src/js/lib/FreeDOM.mjs'
 import * as Modal from 'src/js/view/room/modal.mjs'
@@ -71,7 +71,7 @@ export function open () {
 
             <p>Use <span class="key">+</span>/<span class="key">-</span>  to zoom-in and zoom-out. Press <span class="key">F11</span> to toggle fullscreen.</p>
 
-            <p><strong>Shift-Click</strong> on the table to use a laser-pointer everyone will see for a few seconds.</p>
+            <p><strong>Alt-Click</strong>/<strong>Option-Click</strong> on the table to use a laser-pointer everyone will see for a few seconds.</p>
 
             <h2>Pieces</h2>
 
@@ -146,7 +146,7 @@ export function open () {
 
             <h2>FreeBeeGee</h2>
 
-            <p>Copyright 2021-2023 Markus Leupold-Löwenthal</p>
+            <p>Copyright 2021-2027 Markus Leupold-Löwenthal</p>
 
             <p>FreeBeeGee is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.</p>
 

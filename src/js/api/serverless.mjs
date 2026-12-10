@@ -1,7 +1,7 @@
 /**
  * @file All JSON/Rest calls FreeBeeGee needs.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.
@@ -300,7 +300,7 @@ function cache (roomName, pref, payload, status, headers, digest = null) {
  *
  * @param {string} roomName Room name to cache the URL for.
  * @param {string} url The URL to fetch, e.g. './demo/RPG/room.json'.
- * @param {object} pref PREFS entry.
+ * @param {PREFS} pref PREFS entry.
  * @param {Function} fix Method to be called upon the retrieved payload to modify it's content.
  * @param {number} status HTTP status to send.
  * @param {boolean} headers If true, a nested object with default headers is sent.

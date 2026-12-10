@@ -1,5 +1,5 @@
 /**
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *
@@ -25,7 +25,7 @@
 // Mocha / Chai tests for the API. See test/README.md how to run them.
 
 import * as Test from 'test/integration/utils/test.mjs'
-const expect = Test.expect
+import { expect } from 'chai'
 
 // -----------------------------------------------------------------------------
 
@@ -415,6 +415,8 @@ function testApiDigestHeader (api, room) {
  */
 function run (runner) {
   describe('API - digests', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('room digest', () => testApiRoomDigest(api, room))
       describe('table digest', () => testApiTableDigest(api, room))

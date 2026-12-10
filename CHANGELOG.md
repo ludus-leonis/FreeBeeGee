@@ -2,6 +2,31 @@
 
 Download current and previous releases from [https://github.com/ludus-leonis/FreeBeeGee/releases](https://github.com/ludus-leonis/FreeBeeGee/releases).
 
+## v0.24.1 - ??? ???
+
+### Notable changes
+
+* removed PHP < 8.1 support
+* added PHP 8.6 support
+* added Double-Click on Pieces opens Edit modal
+* changed laser-pointer from Shift-Click to Alt-Click
+* improved table background image quality/resolution
+
+### Other changes
+
+* added Enter opens selected piece's edit modal
+* moved cube pieces from token to other layer
+* fixed masked token size
+* fixed masked token labels to be centered
+* fixed masked tokens should not have numbers
+* fixed piece rotation getting lost in edit modal when at non-setting-increment value
+* fixed some token border-/outline combinations not working
+* fixed Patrick Hand glyph warning
+* updated Docker container to PHP 8.6
+* updated copyright year
+* switched from gulp-scss to native scss, improved css file size (minify)
+
+
 ## v0.24.0 - Relieved Raven
 
 ### Notable changes

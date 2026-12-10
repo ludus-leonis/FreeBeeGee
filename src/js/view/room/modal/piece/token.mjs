@@ -1,7 +1,7 @@
 /**
  * @file Handles the token editor modal.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.
@@ -78,6 +78,8 @@ function getModalToken (piece) {
   let colorClass = 'd-none'
   let borderClass = 'd-none'
   let otherClass = 'col-lg-3'
+  let labelClass = 'col-lg-8'
+  let numberClass = 'col-lg-4'
 
   if (piece._meta.hasColor && piece._meta.hasBorder) {
     colorClass = 'col-lg-2'
@@ -91,15 +93,20 @@ function getModalToken (piece) {
     otherClass = 'col-lg-2'
   }
 
+  if (piece._meta.mask) {
+    labelClass = ''
+    numberClass = 'd-none'
+  }
+
   return `
     <form class="container modal-edit modal-edit-token">
       <button class="is-hidden" type="submit" disabled aria-hidden="true"></button>
       <div class="row">
-        <div class="col-12 col-lg-8">
+        <div class="col-12 ${labelClass}">
           <label for="piece-label">Label</label>
           <input id="piece-label" name="piece-label" type="text" maxlength="32">
         </div>
-        <div class="col-12 col-lg-4">
+        <div class="col-12 ${numberClass}">
           <label for="piece-number">Number</label>
           <select id="piece-number" name="piece-number"></select>
         </div>

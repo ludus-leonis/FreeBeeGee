@@ -1,4 +1,4 @@
-FROM php:8.1-apache
+FROM php:8.6-apache
 
 # setup PHP
 RUN apt-get update && apt-get install -y libzip-dev zip && \

@@ -1,5 +1,5 @@
 /**
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *
@@ -18,11 +18,10 @@
  * along with FreeBeeGee. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { readFileSync } from 'fs'
-import { deleteAsync } from 'del'
+import * as fs from 'fs'
+import { deleteSync } from 'del'
 
-import gulp from 'gulp'
-import autoprefixer from 'gulp-autoprefixer'
+import * as gulp from 'gulp'
 import changed from 'gulp-changed'
 import concat from 'gulp-concat'
 import browserify from 'browserify'
@@ -30,17 +29,12 @@ import gzip from 'gulp-gzip'
 import repl from 'gulp-replace'
 import shrinkr from 'shrinkr'
 import sort from 'gulp-sort'
-import sourcemaps from 'gulp-sourcemaps'
 import tar from 'gulp-tar'
 import zip from 'gulp-zip'
 import vinylSource from 'vinyl-source-stream'
 
-import * as dartSass from 'sass'
-import gulpSass from 'gulp-sass'
-const sass = gulpSass(dartSass)
-
 const rnd = Math.floor(Math.random() * 10000000)
-const p = JSON.parse(readFileSync('./package.json'))
+const p = JSON.parse(fs.readFileSync('./package.json'))
 
 let demomode = false
 let site = './'
@@ -50,24 +44,30 @@ const subdir = '' // '/xyz/abc'
 const dirs = {
   build: 'dist',
   site: 'dist/' + p.name + subdir,
-  demo: 'dist/' + p.name + subdir + '/demo',
+  demo: 'dist/demo/',
   docs: 'dist/docs/',
   cache: '.cache'
 }
 
-gulp.task('clean', async () => {
-  return await deleteAsync([
-    `${dirs.build}/${p.name}/**/*`,
-    `${dirs.build}/${p.name}/**/.*`,
+// --- clean targets -----------------------------------------------------------
+
+gulp.task('clean', () => {
+  deleteSync([
+    `${dirs.site}/**/*`,
+    `${dirs.site}/**/.*`,
+    `${dirs.demo}/**/*`,
+    `${dirs.demo}/**/.*`,
     `${dirs.build}/*zip`,
     `${dirs.build}/*gz`
   ])
+  return Promise.resolve()
 })
 
-gulp.task('clean-cache', async () => {
-  return await deleteAsync([
+gulp.task('clean-cache', () => {
+  deleteSync([
     dirs.cache
   ])
+  return Promise.resolve()
 })
 
 // --- build targets -----------------------------------------------------------
@@ -133,6 +133,7 @@ gulp.task('js-vendor', () => {
 
 gulp.task('js-main', () => {
   return replace(browserify([
+    'src/js/boot.mjs',
     'src/js/app.mjs',
     'src/js/view/room/hotkeys.mjs'
   ], {
@@ -146,20 +147,8 @@ gulp.task('js-main', () => {
     .pipe(gulp.dest(dirs.site))
 })
 
-gulp.task('sass', () => {
-  return replace(gulp.src([
-    'src/scss/style.scss'
-  ]))
-    .pipe(sourcemaps.init())
-    .pipe(concat('style.css'))
-    .pipe(sass({ outputStyle: 'compressed' }))
-    .pipe(autoprefixer())
-    .pipe(sourcemaps.write('./'))
-    .pipe(gulp.dest(dirs.site))
-})
-
 gulp.task('php', () => {
-  // todo: run php -l
+  fs.mkdirSync(dirs.site + '/api/data', { recursive: true })
   return replace(gulp.src([
     'src/php/**/.*',
     'src/php/**/*'
@@ -258,21 +247,12 @@ function snapshot (name, minimize = false) {
   })
 }
 
-gulp.task('dist', gulp.parallel(
-  'js-main',
-  'sass',
-  'html',
-  'js-vendor',
-  'php',
+gulp.task('snapshots', gulp.parallel(
   snapshot('RPG'),
   snapshot('Hex'),
   snapshot('Classic'),
   snapshot('Tutorial'),
-  snapshot('_'),
-  'fonts',
-  'img',
-  'favicon',
-  'system'
+  snapshot('_')
 ))
 
 // --- testing targets ---------------------------------------------------------
@@ -289,25 +269,6 @@ gulp.task('test-zips', gulp.parallel(() => {
   return replace(gulp.src(['test/data/snapshots/extra/**/*'], { encoding: false }))
     .pipe(zip('extra.zip'))
     .pipe(gulp.dest(dirs.cache + '/snapshots'))
-}))
-
-gulp.task('dist-test', gulp.series('clean', 'test-zips', 'dist', () => {
-  return replace(gulp.src(['test/data/server.json']))
-    .pipe(gulp.dest(dirs.site + '/api/data'))
-}))
-
-gulp.task('dist-test-api', gulp.series('clean', 'test-zips', gulp.parallel( // only run php stuff
-  'php',
-  snapshot('RPG', false),
-  snapshot('Hex', false),
-  snapshot('Classic', false),
-  snapshot('Tutorial', false),
-  snapshot('_', false)
-), () => {
-  return replace(gulp.src([
-    'test/data/server.json'
-  ]))
-    .pipe(gulp.dest(dirs.site + '/api/data'))
 }))
 
 // --- release targets ---------------------------------------------------------
@@ -347,10 +308,7 @@ gulp.task('package-zip', function () {
     .pipe(gulp.dest(dirs.build))
 })
 
-gulp.task('release', gulp.series(
-  'clean',
-  'clean-cache',
-  'dist',
+gulp.task('zip', gulp.series(
   'package-tgz',
   'package-tgz-current',
   'package-zip'
@@ -402,7 +360,6 @@ gulp.task('demo', gulp.series('clean', () => {
   return gulp.src('tools', { encoding: false })
 }, gulp.parallel(
   'js-main',
-  'sass',
   'html',
   'js-vendor',
   demo('Classic'),
@@ -419,25 +376,14 @@ gulp.task('demo', gulp.series('clean', () => {
   demoDeploy('Hex'),
   demoDeploy('Tutorial')
 ), async () => {
-  return await deleteAsync([
+  deleteSync([
     `${dirs.build}/demo`
   ])
+  return Promise.resolve()
 }, () => {
   return gulp.src([
     `${dirs.site}/**/*`,
     `${dirs.site}/.htaccess*`
   ], { encoding: false })
     .pipe(gulp.dest(`${dirs.build}/demo`))
-}))
-
-// --- default target ----------------------------------------------------------
-
-gulp.task('default', gulp.series('dist'))
-
-// --- dev targets -------------------------------------------------------------
-
-gulp.task('watch', gulp.series('dist', function () {
-  gulp.watch('src/scss/**/*scss', gulp.series('sass'))
-  gulp.watch('src/js/**/*js', gulp.series('js-main'))
-  gulp.watch('src/php/**/*php', gulp.series('php'))
 }))

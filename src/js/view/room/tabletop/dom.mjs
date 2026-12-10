@@ -2,7 +2,7 @@
  * @file The browser stuff. Mainly in charge of state -> DOM
  *       propagation. Does not manipulate data nor does it do API calls.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.
@@ -20,7 +20,7 @@
  * along with FreeBeeGee. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { marked } from '../../../../../node_modules/marked/lib/marked.cjs' // path needed for babel
+import { marked } from 'marked'
 
 import _ from 'src/js/lib/FreeDOM.mjs'
 import * as Browser from 'src/js/lib/util-browser.mjs'

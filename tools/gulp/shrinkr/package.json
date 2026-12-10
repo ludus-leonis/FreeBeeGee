@@ -5,7 +5,6 @@
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "lint": "eslint . --ext .js,.mjs"
   },
   "exports": "./index.js",
   "files": [
@@ -18,22 +17,13 @@
     "fancy-log": "^2.0.0",
     "is-jpg": "^3.0.0",
     "is-png": "^3.0.1",
-    "is-svg": "^5.0.0",
-    "sharp": "^0.32.6",
-    "svgo": "^3.0.2",
-    "through2": "^4.0.2"
-  },
-  "devDependencies": {
-    "eslint": "^8.48.0",
-    "eslint-config-standard": "^17.1.0",
-    "eslint-plugin-jsdoc": "^46.8.2",
-    "eslint-plugin-import": "^2.28.1",
-    "eslint-plugin-n": "^16.0.2",
-    "eslint-plugin-promise": "^6.1.1"
+    "is-svg": "^6.1.0",
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0"
   },
   "overrides": {
-    "semver-regex": "^4.0.4",
-    "http-cache-semantics": "^4.1.1",
-    "got": "^11.8.6"
+    "glob": "15.0.2",
+    "uuid": "14.0.3",
+    "cross-spawn": "7.1.2"
   }
 }

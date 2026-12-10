@@ -2,25 +2,33 @@
 
 This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a list what might happen next. However, priorities may change.
 
-## v0.24.0
+## v0.24.1
 
-* [X] zoom-to-cursor
-* [X] rotate dice on random
-* [X] random 360° rotation for pieces via Alt+r
-* [X] different blue menu for measure and non-measure mode
-* [X] use png for mask
-* [X] pre-release
+* [X] fix masked token size
+* [X] move cubes to higher layer
+* [X] PHP 8.6 support
+* [X] remove PHP < 8.1 support
+* [X] 2027 copyright
+* [X] higher background image res
+* [X] Double-Click opens edit modal
+* [X] enter opens edit modal
+* [X] change shift-click to alt-click for laser pointer
+* [X] disable numbers on .has-mask tokens (+ui)
+* [X] vertically center label on masked tokens
+* [ ] pre-release
   * [X] bump dependencies
+    * [X] fix/update standard.js linting
+    * [X] update phptest/phpcs
   * [X] bugfixes + refactoring
-    * [X] note padding won't zoom properly
-    * [X] clone no-clone object disables edit without reselection
-    * [X] refactor imports and module responsibility
-    * [X] should token numbers increase on cut+paste?
-    * [X] long token label + 2 icons cutoff wrong
-    * [X] linen material border
-    * [X] token number material
-    * [X] upload preview - no shadow
-    * [X] upload preview - no material on default token
+    * [X] move from gulp-sass to script:sass
+    * [X] minify css
+    * [X] clean up build package.json/gulp targets
+    * [X] fix masked token size
+    * [X] fix font Patrick Hand glyphbox error
+    * [X] fix unwanted rotation of pieces if not at default steps
+    * [X] fix some border-/outline-/numbercolor combinations dont work
+    * [X] fix onLoad API exception in ui tests
+    * [X] fix .htaccess to work better on php-fpm setups
   * [X] review docs
   * [X] review tutorial
   * [X] bump engine, version/codename & update CHANGELOG
@@ -29,20 +37,35 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
 
 ## Backlog
 
+### v0.25.0
+
+* [ ] more wooden token pieces (disc, octagon, brick, bar, house, person)
+* [ ] defer loading in library window
+* [ ] allow room-timeout increase per room
+* [ ] add transparent color option to png uploads (tile, sticker, token)
+* [ ] add transparent color edit option to Library Manager
+* [ ] refactor: add test js/css/php/artifact files of all major tasks are there
+* [ ] refactor: fix SCSS @import deprecations
+
 ### rather sooner (before v1)
 
-* [ ] update screenshots (new nav)
+* [ ] build: minify js, re-enable sourcemaps
+* [ ] minimap: tiles/token/sticker
+* [ ] minimap: more details
+* [ ] refactor: typescript
+* [ ] sounds
+  * [ ] basic sound player
+  * [ ] dice sounds
+* [ ] dicemat: don't roll dice on transparent parts
+* [ ] when dragging pieces, move those on top of the original piece too
+* [ ] plugin-hook
 * [ ] refactor: always use getFeatures([piece]) to check
 * [ ] refactor: test selectionFeatures() for mixed selections, e.g. .flip
 * [ ] refactor: always use numeric layer number in 'l' (no string translation)
 * [ ] refactor: frontend-state: test all State.xyz, all API endpoints
-* [ ] switch to PHP 8.3 for docker release
 * [ ] invert svg/decal on white
 * [ ] refactor: system asset flag instead of '_'
 * [ ] snapshot download for demo mode
-* [ ] doubleclick opens edit modal
-* [ ] plugin-hook
-* [ ] bug: font Patrick Hand glyphbox error
 * [ ] library editor: replace media/side
 * [ ] ui: decks/stacks
 * [ ] simplify/automate more deployment steps (ongoing)
@@ -58,6 +81,7 @@ This document is part of the [FreeBeeGee documentation](DOCS.md). It contains a 
   * [ ] shuffle deck/stack
 * [ ] player secrets (e.g. for goal cards, hidden rolling, ...)
 * [ ] reduce impact of "back" button
+* [ ] pointer: mouse option (inrightclick-menu?)
 * [ ] dicemat: randomize button
 * [ ] dicemat: don't roll dice on transparent parts
 * [ ] dicemat: count dice values

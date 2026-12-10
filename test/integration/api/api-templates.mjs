@@ -1,5 +1,5 @@
 /**
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *
@@ -26,7 +26,7 @@
 
 import * as Test from 'test/integration/utils/test.mjs'
 
-const expect = Test.expect
+import { expect } from 'chai'
 
 // -----------------------------------------------------------------------------
 
@@ -187,6 +187,8 @@ function testApiSetupTutorial (api, room) {
  */
 function run (runner) {
   describe('API - snapshots', function () {
+    this.beforeEach(Test.touchPHP)
+
     runner((api, version, room) => {
       describe('RPG', () => testApiSetupRPG(api, room))
       describe('Hex', () => testApiSetupHex(api, room))

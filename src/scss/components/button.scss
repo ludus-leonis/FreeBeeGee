@@ -1,4 +1,4 @@
-// Copyright 2021-2023 Markus Leupold-Löwenthal
+// Copyright 2021-2027 Markus Leupold-Löwenthal
 //
 // This file is part of FreeBeeGee.
 //
@@ -23,7 +23,7 @@
 /// @access public
 ////
 
-@import '../../../node_modules/bootstrap/scss/buttons';
+@import 'bootstrap/scss/buttons';
 
 @mixin button-color($color-text, $color-bg, $color-border) {
   $btn-primary-glow: rgba($color-border, 0.25);

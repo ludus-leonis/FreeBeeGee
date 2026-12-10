@@ -1,5 +1,5 @@
 /**
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  *
  * @license AGPL-3.0-or-later
  *
@@ -20,7 +20,7 @@
 
 /* global describe, it */
 
-import { expect } from 'test/integration/utils/test.mjs'
+import { expect } from 'chai'
 
 import * as Browser from 'src/js/lib/util-browser.mjs'
 

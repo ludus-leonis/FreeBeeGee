@@ -1,12 +1,9 @@
-import _import from 'eslint-plugin-import'
 import n from 'eslint-plugin-n'
 import promise from 'eslint-plugin-promise'
-import { fixupPluginRules } from '@eslint/compat'
 import globals from 'globals'
 
 export default [{
   plugins: {
-    import: fixupPluginRules(_import),
     n,
     promise
   },
@@ -419,18 +416,18 @@ export default [{
 
     'yield-star-spacing': ['error', 'both'],
     yoda: ['error', 'never'],
-    'import/export': 'error',
-    'import/first': 'error',
+    'import-x/export': 'error',
+    'import-x/first': 'error',
 
-    'import/no-absolute-path': ['error', {
+    'import-x/no-absolute-path': ['error', {
       esmodule: true,
       commonjs: true,
       amd: false
     }],
 
-    'import/no-duplicates': 'error',
-    'import/no-named-default': 'error',
-    'import/no-webpack-loader-syntax': 'error',
+    'import-x/no-duplicates': 'error',
+    'import-x/no-named-default': 'error',
+    'import-x/no-webpack-loader-syntax': 'error',
     'n/handle-callback-err': ['error', '^(err|error)$'],
     'n/no-callback-literal': 'error',
     'n/no-deprecated-api': 'error',

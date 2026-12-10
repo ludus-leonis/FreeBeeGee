@@ -1,4 +1,4 @@
-// Copyright 2021-2023 Markus Leupold-Löwenthal
+// Copyright 2021-2027 Markus Leupold-Löwenthal
 //
 // This file is part of FreeBeeGee.
 //
@@ -15,11 +15,9 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with FreeBeeGee. If not, see <https://www.gnu.org/licenses/>.
 
-@use 'sass:math';
-
 // --- vendor stuff ------------------------------------------------------------
 
-@import '../../node_modules/bootstrap/scss/bootstrap-reboot';
+@import 'bootstrap/scss/bootstrap-reboot';
 
 // --- our stuff ---------------------------------------------------------------
 
@@ -27,7 +25,6 @@
 @import 'abstracts/markdown';
 @import 'abstracts/tools';
 @import 'abstracts/variables';
-
 @import 'base/spacing';
 @import 'base/typography';
 
@@ -35,7 +32,6 @@
 @import 'layout/content';
 @import 'layout/supergrid';
 @import 'layout/utils'; // keep last to override other layout/* properly
-
 @import 'components/button';
 @import 'components/card';
 @import 'components/colorpatch';
@@ -45,7 +41,14 @@
 @import 'components/form';
 @import 'components/key';
 @import 'components/piece/piece';
+@import 'components/piece/piece-token';
+@import 'components/piece/piece-tile';
+@import 'components/piece/piece-sticker';
+@import 'components/piece/piece-other';
+@import 'components/piece/piece-note';
+@import 'components/piece/piece-los';
 @import 'components/modal/modal';
+@import 'components/modal/modal-library';
 @import 'components/scrollbar';
 @import 'components/spinner';
 @import 'components/tabletop';
@@ -55,12 +58,9 @@
 @import 'components/toggle';
 @import 'components/popup';
 @import 'components/window';
-
 @import 'pages/setup';
 @import 'pages/page';
 @import 'pages/room';
 @import 'pages/modal-edit';
-
 @import 'themes/animations';
-
 @import 'vendors/fixes';

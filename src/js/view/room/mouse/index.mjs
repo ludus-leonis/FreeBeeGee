@@ -1,7 +1,7 @@
 /**
  * @file Handles moving around stuff on the tabletop, plus selection states.
  * @module
- * @copyright 2021-2023 Markus Leupold-Löwenthal
+ * @copyright 2021-2027 Markus Leupold-Löwenthal
  * @license AGPL-3.0-or-later
  *
  * This file is part of FreeBeeGee.
@@ -25,6 +25,7 @@ import * as Popup from 'src/js/view/room/tabletop/popup.mjs'
 import * as Room from 'src/js/view/room/index.mjs'
 import { SelectAndDrag } from 'src/js/view/room/mouse/SelectAndDrag.mjs'
 import { SelectAndProperties } from 'src/js/view/room/mouse/SelectAndProperties.mjs'
+import * as Selection from 'src/js/view/room/tabletop/selection.mjs'
 import * as Sync from 'src/js/view/room/sync.mjs'
 
 /**
@@ -55,6 +56,7 @@ export function enableDragAndDrop (tabletop) {
     .on('mousedown', mousedown => mouseDown(mousedown))
     .on('mousemove', mousemove => mouseMove(mousemove)) // also tracks cursor
     .on('mouseup', mouseup => mouseUp(mouseup))
+    .on('dblclick', dblclick => doubleClick(dblclick))
 }
 
 /**
@@ -170,4 +172,13 @@ function mouseUp (mouseup) {
     }
     dragCurrent = null
   }
+}
+
+/**
+ * Handle doubleClick events.
+ *
+ * @param {MouseEvent} doubleClick The triggering mouse event.
+ */
+function doubleClick (doubleClick) {
+  Selection.edit()
 }
